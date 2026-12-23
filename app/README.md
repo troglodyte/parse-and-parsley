@@ -52,6 +52,12 @@ In a debug build the library's **⋮** menu has **Record OCR fixture**. It picks
 ~/Android/Sdk/platform-tools/adb pull /sdcard/Android/data/com.parseandparsley.app/files/ocr-fixtures corpus/ocr-recorded
 ```
 
+## Release builds
+
+Release builds go through R8, which removes code that looks unused. The tests run on the unshrunk code, so they can't notice when it removes too much: the first try broke every photo import.
+Before a release, install the release APK and import a photo, a PDF and a web link, save and restore a backup, and reopen a draft after a force-stop. The Pixel 9 emulator runs the ARM build.
+Raise `versionCode` and `versionName` in `androidApp/build.gradle.kts` each time.
+
 ## Emulator
 
 Most of the checklist below can be run without a phone. `-read-only` leaves the virtual device as it was.

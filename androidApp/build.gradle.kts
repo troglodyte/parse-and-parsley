@@ -21,8 +21,8 @@ android {
         applicationId = "com.parseandparsley.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1"
+        versionCode = 2
+        versionName = "0.2"
     }
     if (signing != null) {
         val releaseKey = signingConfigs.create("release") {
@@ -32,6 +32,19 @@ android {
             keyPassword = signing.getProperty("keyPassword")
         }
         buildTypes.getByName("release") { signingConfig = releaseKey }
+    }
+    buildTypes.getByName("release") {
+        isMinifyEnabled = true
+        isShrinkResources = true
+        proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        // Phones are ARM; the x86 copies of the text reader are only of use to emulators, and debug builds keep them.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+    }
+    packaging {
+        // Compressed in the APK and unpacked on install: a smaller download for about the same space on the phone.
+        jniLibs.useLegacyPackaging = true
+        // Tables of post-quantum ciphers, which PDFs don't use.
+        resources.excludes += "org/bouncycastle/pqc/**"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
