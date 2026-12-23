@@ -1,0 +1,74 @@
+{
+    "title": "Skillet Cornbread",
+    "yield": null,
+    "totalTime": null,
+    "description": null,
+    "ingredientGroups": [
+        {
+            "name": null,
+            "items": [
+                {
+                    "raw": "1 cup cornmeal",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1 cup flour",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1 tablespoon baking powder",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1 cup buttermilk",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "2 eggs",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "4 tablespoons melted butter",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "honey",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                }
+            ]
+        }
+    ],
+    "steps": [
+        "Heat the oven and the skillet together to 425 degrees.",
+        "Mix the dry ingredients.",
+        "Stir in the buttermilk, eggs and most of the butter.",
+        "Brush the hot skillet with butter and pour in the batter.",
+        "Bake for 20 minutes.",
+        "Drizzle with honey."
+    ],
+    "notes": [],
+    "sourceUrl": null,
+    "heroImage": null,
+    "provenance": "CLOUD_AI"
+}

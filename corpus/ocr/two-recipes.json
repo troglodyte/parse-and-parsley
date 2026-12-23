@@ -1,0 +1,898 @@
+{
+ "pages": [
+  {
+   "width": 1400,
+   "height": 1900,
+   "lines": [
+    {
+     "text": "Baked Lemon Orzo Pot",
+     "box": {
+      "left": 100,
+      "top": 100,
+      "right": 620,
+      "bottom": 148
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Baked",
+       "box": {
+        "left": 100,
+        "top": 100,
+        "right": 230,
+        "bottom": 148
+       }
+      },
+      {
+       "text": "Lemon",
+       "box": {
+        "left": 256,
+        "top": 100,
+        "right": 386,
+        "bottom": 148
+       }
+      },
+      {
+       "text": "Orzo",
+       "box": {
+        "left": 412,
+        "top": 100,
+        "right": 516,
+        "bottom": 148
+       }
+      },
+      {
+       "text": "Pot",
+       "box": {
+        "left": 542,
+        "top": 100,
+        "right": 620,
+        "bottom": 148
+       }
+      }
+     ]
+    },
+    {
+     "text": "Serves 4",
+     "box": {
+      "left": 100,
+      "top": 170,
+      "right": 252,
+      "bottom": 204
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Serves",
+       "box": {
+        "left": 100,
+        "top": 170,
+        "right": 214,
+        "bottom": 204
+       }
+      },
+      {
+       "text": "4",
+       "box": {
+        "left": 233,
+        "top": 170,
+        "right": 252,
+        "bottom": 204
+       }
+      }
+     ]
+    },
+    {
+     "text": "Ingredients",
+     "box": {
+      "left": 100,
+      "top": 230,
+      "right": 309,
+      "bottom": 264
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Ingredients",
+       "box": {
+        "left": 100,
+        "top": 230,
+        "right": 309,
+        "bottom": 264
+       }
+      }
+     ]
+    },
+    {
+     "text": "2 cups fish stock",
+     "box": {
+      "left": 100,
+      "top": 285,
+      "right": 423,
+      "bottom": 319
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "2",
+       "box": {
+        "left": 100,
+        "top": 285,
+        "right": 119,
+        "bottom": 319
+       }
+      },
+      {
+       "text": "cups",
+       "box": {
+        "left": 138,
+        "top": 285,
+        "right": 214,
+        "bottom": 319
+       }
+      },
+      {
+       "text": "fish",
+       "box": {
+        "left": 233,
+        "top": 285,
+        "right": 309,
+        "bottom": 319
+       }
+      },
+      {
+       "text": "stock",
+       "box": {
+        "left": 328,
+        "top": 285,
+        "right": 423,
+        "bottom": 319
+       }
+      }
+     ]
+    },
+    {
+     "text": "1/4 cup lemon juice",
+     "box": {
+      "left": 100,
+      "top": 331,
+      "right": 461,
+      "bottom": 365
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1/4",
+       "box": {
+        "left": 100,
+        "top": 331,
+        "right": 157,
+        "bottom": 365
+       }
+      },
+      {
+       "text": "cup",
+       "box": {
+        "left": 176,
+        "top": 331,
+        "right": 233,
+        "bottom": 365
+       }
+      },
+      {
+       "text": "lemon",
+       "box": {
+        "left": 252,
+        "top": 331,
+        "right": 347,
+        "bottom": 365
+       }
+      },
+      {
+       "text": "juice",
+       "box": {
+        "left": 366,
+        "top": 331,
+        "right": 461,
+        "bottom": 365
+       }
+      }
+     ]
+    },
+    {
+     "text": "3 ounces feta",
+     "box": {
+      "left": 100,
+      "top": 377,
+      "right": 347,
+      "bottom": 411
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "3",
+       "box": {
+        "left": 100,
+        "top": 377,
+        "right": 119,
+        "bottom": 411
+       }
+      },
+      {
+       "text": "ounces",
+       "box": {
+        "left": 138,
+        "top": 377,
+        "right": 252,
+        "bottom": 411
+       }
+      },
+      {
+       "text": "feta",
+       "box": {
+        "left": 271,
+        "top": 377,
+        "right": 347,
+        "bottom": 411
+       }
+      }
+     ]
+    },
+    {
+     "text": "1 pound orzo",
+     "box": {
+      "left": 100,
+      "top": 423,
+      "right": 328,
+      "bottom": 457
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1",
+       "box": {
+        "left": 100,
+        "top": 423,
+        "right": 119,
+        "bottom": 457
+       }
+      },
+      {
+       "text": "pound",
+       "box": {
+        "left": 138,
+        "top": 423,
+        "right": 233,
+        "bottom": 457
+       }
+      },
+      {
+       "text": "orzo",
+       "box": {
+        "left": 252,
+        "top": 423,
+        "right": 328,
+        "bottom": 457
+       }
+      }
+     ]
+    },
+    {
+     "text": "Instructions",
+     "box": {
+      "left": 100,
+      "top": 489,
+      "right": 328,
+      "bottom": 523
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Instructions",
+       "box": {
+        "left": 100,
+        "top": 489,
+        "right": 328,
+        "bottom": 523
+       }
+      }
+     ]
+    },
+    {
+     "text": "1. Stir stock and juice together.",
+     "box": {
+      "left": 100,
+      "top": 544,
+      "right": 727,
+      "bottom": 578
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1.",
+       "box": {
+        "left": 100,
+        "top": 544,
+        "right": 138,
+        "bottom": 578
+       }
+      },
+      {
+       "text": "Stir",
+       "box": {
+        "left": 157,
+        "top": 544,
+        "right": 233,
+        "bottom": 578
+       }
+      },
+      {
+       "text": "stock",
+       "box": {
+        "left": 252,
+        "top": 544,
+        "right": 347,
+        "bottom": 578
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 366,
+        "top": 544,
+        "right": 423,
+        "bottom": 578
+       }
+      },
+      {
+       "text": "juice",
+       "box": {
+        "left": 442,
+        "top": 544,
+        "right": 537,
+        "bottom": 578
+       }
+      },
+      {
+       "text": "together.",
+       "box": {
+        "left": 556,
+        "top": 544,
+        "right": 727,
+        "bottom": 578
+       }
+      }
+     ]
+    },
+    {
+     "text": "2. Toast orzo, add stock. Serve.",
+     "box": {
+      "left": 100,
+      "top": 590,
+      "right": 708,
+      "bottom": 624
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "2.",
+       "box": {
+        "left": 100,
+        "top": 590,
+        "right": 138,
+        "bottom": 624
+       }
+      },
+      {
+       "text": "Toast",
+       "box": {
+        "left": 157,
+        "top": 590,
+        "right": 252,
+        "bottom": 624
+       }
+      },
+      {
+       "text": "orzo,",
+       "box": {
+        "left": 271,
+        "top": 590,
+        "right": 366,
+        "bottom": 624
+       }
+      },
+      {
+       "text": "add",
+       "box": {
+        "left": 385,
+        "top": 590,
+        "right": 442,
+        "bottom": 624
+       }
+      },
+      {
+       "text": "stock.",
+       "box": {
+        "left": 461,
+        "top": 590,
+        "right": 575,
+        "bottom": 624
+       }
+      },
+      {
+       "text": "Serve.",
+       "box": {
+        "left": 594,
+        "top": 590,
+        "right": 708,
+        "bottom": 624
+       }
+      }
+     ]
+    },
+    {
+     "text": "Chickpea and Tomato Curry",
+     "box": {
+      "left": 100,
+      "top": 696,
+      "right": 750,
+      "bottom": 744
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Chickpea",
+       "box": {
+        "left": 100,
+        "top": 696,
+        "right": 308,
+        "bottom": 744
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 334,
+        "top": 696,
+        "right": 412,
+        "bottom": 744
+       }
+      },
+      {
+       "text": "Tomato",
+       "box": {
+        "left": 438,
+        "top": 696,
+        "right": 594,
+        "bottom": 744
+       }
+      },
+      {
+       "text": "Curry",
+       "box": {
+        "left": 620,
+        "top": 696,
+        "right": 750,
+        "bottom": 744
+       }
+      }
+     ]
+    },
+    {
+     "text": "Serves 4",
+     "box": {
+      "left": 100,
+      "top": 766,
+      "right": 252,
+      "bottom": 800
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Serves",
+       "box": {
+        "left": 100,
+        "top": 766,
+        "right": 214,
+        "bottom": 800
+       }
+      },
+      {
+       "text": "4",
+       "box": {
+        "left": 233,
+        "top": 766,
+        "right": 252,
+        "bottom": 800
+       }
+      }
+     ]
+    },
+    {
+     "text": "Ingredients",
+     "box": {
+      "left": 100,
+      "top": 826,
+      "right": 309,
+      "bottom": 860
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Ingredients",
+       "box": {
+        "left": 100,
+        "top": 826,
+        "right": 309,
+        "bottom": 860
+       }
+      }
+     ]
+    },
+    {
+     "text": "1 tablespoon sunflower oil",
+     "box": {
+      "left": 100,
+      "top": 881,
+      "right": 594,
+      "bottom": 915
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1",
+       "box": {
+        "left": 100,
+        "top": 881,
+        "right": 119,
+        "bottom": 915
+       }
+      },
+      {
+       "text": "tablespoon",
+       "box": {
+        "left": 138,
+        "top": 881,
+        "right": 328,
+        "bottom": 915
+       }
+      },
+      {
+       "text": "sunflower",
+       "box": {
+        "left": 347,
+        "top": 881,
+        "right": 518,
+        "bottom": 915
+       }
+      },
+      {
+       "text": "oil",
+       "box": {
+        "left": 537,
+        "top": 881,
+        "right": 594,
+        "bottom": 915
+       }
+      }
+     ]
+    },
+    {
+     "text": "1 pound tomatoes",
+     "box": {
+      "left": 100,
+      "top": 927,
+      "right": 404,
+      "bottom": 961
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1",
+       "box": {
+        "left": 100,
+        "top": 927,
+        "right": 119,
+        "bottom": 961
+       }
+      },
+      {
+       "text": "pound",
+       "box": {
+        "left": 138,
+        "top": 927,
+        "right": 233,
+        "bottom": 961
+       }
+      },
+      {
+       "text": "tomatoes",
+       "box": {
+        "left": 252,
+        "top": 927,
+        "right": 404,
+        "bottom": 961
+       }
+      }
+     ]
+    },
+    {
+     "text": "3 cups coconut milk",
+     "box": {
+      "left": 100,
+      "top": 973,
+      "right": 461,
+      "bottom": 1007
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "3",
+       "box": {
+        "left": 100,
+        "top": 973,
+        "right": 119,
+        "bottom": 1007
+       }
+      },
+      {
+       "text": "cups",
+       "box": {
+        "left": 138,
+        "top": 973,
+        "right": 214,
+        "bottom": 1007
+       }
+      },
+      {
+       "text": "coconut",
+       "box": {
+        "left": 233,
+        "top": 973,
+        "right": 366,
+        "bottom": 1007
+       }
+      },
+      {
+       "text": "milk",
+       "box": {
+        "left": 385,
+        "top": 973,
+        "right": 461,
+        "bottom": 1007
+       }
+      }
+     ]
+    },
+    {
+     "text": "1 can chickpeas",
+     "box": {
+      "left": 100,
+      "top": 1019,
+      "right": 385,
+      "bottom": 1053
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1",
+       "box": {
+        "left": 100,
+        "top": 1019,
+        "right": 119,
+        "bottom": 1053
+       }
+      },
+      {
+       "text": "can",
+       "box": {
+        "left": 138,
+        "top": 1019,
+        "right": 195,
+        "bottom": 1053
+       }
+      },
+      {
+       "text": "chickpeas",
+       "box": {
+        "left": 214,
+        "top": 1019,
+        "right": 385,
+        "bottom": 1053
+       }
+      }
+     ]
+    },
+    {
+     "text": "Instructions",
+     "box": {
+      "left": 100,
+      "top": 1085,
+      "right": 328,
+      "bottom": 1119
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Instructions",
+       "box": {
+        "left": 100,
+        "top": 1085,
+        "right": 328,
+        "bottom": 1119
+       }
+      }
+     ]
+    },
+    {
+     "text": "1. Cook tomatoes in sunflower oil until soft.",
+     "box": {
+      "left": 100,
+      "top": 1140,
+      "right": 955,
+      "bottom": 1174
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1.",
+       "box": {
+        "left": 100,
+        "top": 1140,
+        "right": 138,
+        "bottom": 1174
+       }
+      },
+      {
+       "text": "Cook",
+       "box": {
+        "left": 157,
+        "top": 1140,
+        "right": 233,
+        "bottom": 1174
+       }
+      },
+      {
+       "text": "tomatoes",
+       "box": {
+        "left": 252,
+        "top": 1140,
+        "right": 404,
+        "bottom": 1174
+       }
+      },
+      {
+       "text": "in",
+       "box": {
+        "left": 423,
+        "top": 1140,
+        "right": 461,
+        "bottom": 1174
+       }
+      },
+      {
+       "text": "sunflower",
+       "box": {
+        "left": 480,
+        "top": 1140,
+        "right": 651,
+        "bottom": 1174
+       }
+      },
+      {
+       "text": "oil",
+       "box": {
+        "left": 670,
+        "top": 1140,
+        "right": 727,
+        "bottom": 1174
+       }
+      },
+      {
+       "text": "until",
+       "box": {
+        "left": 746,
+        "top": 1140,
+        "right": 841,
+        "bottom": 1174
+       }
+      },
+      {
+       "text": "soft.",
+       "box": {
+        "left": 860,
+        "top": 1140,
+        "right": 955,
+        "bottom": 1174
+       }
+      }
+     ]
+    },
+    {
+     "text": "2. Add milk and chickpeas and simmer. Serve.",
+     "box": {
+      "left": 100,
+      "top": 1186,
+      "right": 936,
+      "bottom": 1220
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "2.",
+       "box": {
+        "left": 100,
+        "top": 1186,
+        "right": 138,
+        "bottom": 1220
+       }
+      },
+      {
+       "text": "Add",
+       "box": {
+        "left": 157,
+        "top": 1186,
+        "right": 214,
+        "bottom": 1220
+       }
+      },
+      {
+       "text": "milk",
+       "box": {
+        "left": 233,
+        "top": 1186,
+        "right": 309,
+        "bottom": 1220
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 328,
+        "top": 1186,
+        "right": 385,
+        "bottom": 1220
+       }
+      },
+      {
+       "text": "chickpeas",
+       "box": {
+        "left": 404,
+        "top": 1186,
+        "right": 575,
+        "bottom": 1220
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 594,
+        "top": 1186,
+        "right": 651,
+        "bottom": 1220
+       }
+      },
+      {
+       "text": "simmer.",
+       "box": {
+        "left": 670,
+        "top": 1186,
+        "right": 803,
+        "bottom": 1220
+       }
+      },
+      {
+       "text": "Serve.",
+       "box": {
+        "left": 822,
+        "top": 1186,
+        "right": 936,
+        "bottom": 1220
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

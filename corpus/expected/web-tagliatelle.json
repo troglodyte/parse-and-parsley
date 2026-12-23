@@ -1,0 +1,64 @@
+{
+    "title": "Tagliatelle with Pancetta",
+    "yield": "Serves 2",
+    "totalTime": "20 minutes",
+    "description": "Crisp pancetta, butter and a little pasta water, and dinner is done.",
+    "ingredientGroups": [
+        {
+            "name": null,
+            "items": [
+                {
+                    "raw": "8 ounces tagliatelle",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "4 ounces pancetta, diced",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "2 tablespoons butter",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "2 cloves garlic, sliced",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1 ounce Parmesan cheese, grated",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1/4 cup basil leaves",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                }
+            ]
+        }
+    ],
+    "steps": [
+        "Crisp the pancetta in a wide pan, then soften the garlic in the fat.",
+        "Cook the pasta until just firm and keep a cup of its water.",
+        "Toss the pasta in the pan with the butter, the cheese and enough water to make it glossy. Top with the basil."
+    ],
+    "notes": [],
+    "sourceUrl": null,
+    "heroImage": null,
+    "provenance": "TEXT_RULES"
+}

@@ -1,0 +1,72 @@
+{
+    "title": "Roasted Tomato Soup",
+    "yield": "Serves 4",
+    "totalTime": "50 minutes",
+    "description": "Oven-roasted tomatoes and a whole head of garlic, blended smooth. Good with toast, better the next day.",
+    "ingredientGroups": [
+        {
+            "name": null,
+            "items": [
+                {
+                    "raw": "2 pounds ripe tomatoes, halved",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1 onion, quartered",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1 head garlic, top sliced off",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "3 tablespoons olive oil",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1 teaspoon salt",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "2 cups vegetable broth",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1/2 cup basil leaves",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                }
+            ]
+        }
+    ],
+    "steps": [
+        "Heat the oven to 425°F. Spread the tomatoes, onion and garlic on a baking sheet and toss with the oil and salt.",
+        "Roast for 35 minutes, until the edges are dark.",
+        "Squeeze the garlic from its skin into a pot. Add the vegetables and broth and simmer for 5 minutes.",
+        "Add the basil and blend until smooth."
+    ],
+    "notes": [],
+    "sourceUrl": null,
+    "heroImage": null,
+    "provenance": "TEXT_RULES"
+}

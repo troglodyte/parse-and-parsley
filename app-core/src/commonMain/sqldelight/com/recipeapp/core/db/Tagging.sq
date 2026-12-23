@@ -1,0 +1,30 @@
+CREATE TABLE Tag (
+    id TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    updatedAt INTEGER NOT NULL
+);
+
+CREATE TABLE RecipeTag (
+    recipeId TEXT NOT NULL,
+    tagId TEXT NOT NULL,
+    updatedAt INTEGER NOT NULL,
+    PRIMARY KEY (recipeId, tagId)
+);
+
+tagByName:
+SELECT * FROM Tag WHERE name = ?;
+
+insertTag:
+INSERT INTO Tag(id, name, updatedAt) VALUES (?, ?, ?);
+
+link:
+INSERT OR REPLACE INTO RecipeTag(recipeId, tagId, updatedAt) VALUES (?, ?, ?);
+
+unlinkAll:
+DELETE FROM RecipeTag WHERE recipeId = ?;
+
+tagNamesFor:
+SELECT t.name FROM RecipeTag rt JOIN Tag t ON t.id = rt.tagId WHERE rt.recipeId = ? ORDER BY t.name COLLATE NOCASE;
+
+allTagNames:
+SELECT name FROM Tag ORDER BY name COLLATE NOCASE;

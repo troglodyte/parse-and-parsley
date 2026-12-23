@@ -1,0 +1,66 @@
+CREATE TABLE ShoppingItem (
+    id TEXT NOT NULL PRIMARY KEY,
+    -- one value per "add recipe"; null for a line typed by hand
+    additionId TEXT,
+    recipeId TEXT,
+    recipeTitle TEXT,
+    raw TEXT NOT NULL,
+    checked INTEGER NOT NULL DEFAULT 0,
+    sortKey INTEGER NOT NULL,
+    updatedAt INTEGER NOT NULL
+);
+CREATE INDEX ShoppingItem_recipe ON ShoppingItem(recipeId);
+
+CREATE TABLE CategoryOverride (
+    id TEXT NOT NULL PRIMARY KEY,
+    ingredientKey TEXT NOT NULL UNIQUE,
+    category TEXT NOT NULL,
+    updatedAt INTEGER NOT NULL
+);
+
+insertItem:
+INSERT INTO ShoppingItem(id, additionId, recipeId, recipeTitle, raw, checked, sortKey, updatedAt)
+VALUES (?, ?, ?, ?, ?, 0, ?, ?);
+
+insertStoredItem:
+INSERT INTO ShoppingItem(id, additionId, recipeId, recipeTitle, raw, checked, sortKey, updatedAt)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+lastSortKey:
+SELECT COALESCE(MAX(sortKey), 0) FROM ShoppingItem;
+
+items:
+SELECT * FROM ShoppingItem ORDER BY sortKey;
+
+countForRecipe:
+SELECT COUNT(*) FROM ShoppingItem WHERE recipeId = ?;
+
+setChecked:
+UPDATE ShoppingItem SET checked = ?, updatedAt = ? WHERE id = ?;
+
+deleteItem:
+DELETE FROM ShoppingItem WHERE id = ?;
+
+deleteAddition:
+DELETE FROM ShoppingItem WHERE additionId = ?;
+
+deleteChecked:
+DELETE FROM ShoppingItem WHERE checked != 0;
+
+deleteAllItems:
+DELETE FROM ShoppingItem;
+
+overrides:
+SELECT * FROM CategoryOverride;
+
+overrideByKey:
+SELECT * FROM CategoryOverride WHERE ingredientKey = ?;
+
+overrideFor:
+SELECT id FROM CategoryOverride WHERE ingredientKey = ?;
+
+insertOverride:
+INSERT INTO CategoryOverride(id, ingredientKey, category, updatedAt) VALUES (?, ?, ?, ?);
+
+updateOverride:
+UPDATE CategoryOverride SET category = ?, updatedAt = ? WHERE id = ?;

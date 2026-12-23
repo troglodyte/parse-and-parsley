@@ -1,0 +1,114 @@
+{
+    "title": "Baked Cod with Potatoes and Garlic Sauce",
+    "yield": "4 people",
+    "totalTime": null,
+    "description": null,
+    "ingredientGroups": [
+        {
+            "name": "For the fish",
+            "items": [
+                {
+                    "raw": "1 lb (450 g) cod fillets",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "4-5 waxy potatoes, sliced (optional)",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1 leek, washed and sliced",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "2 cups (500 ml) fish stock",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "3 tbsp. olive oil",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1 bay leaf",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "Pinch saffron",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                }
+            ]
+        },
+        {
+            "name": "For the garlic sauce",
+            "items": [
+                {
+                    "raw": "2 egg yolks",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "3 cloves garlic, crushed",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "3/4 cup sunflower oil",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1 tsp Dijon mustard",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "Salt to taste",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                }
+            ]
+        }
+    ],
+    "steps": [
+        "Simmer the potatoes and leek in the stock with the bay leaf and saffron until almost tender.",
+        "Move everything to a baking dish, lay the cod on top, spoon over the olive oil and bake at 190°C for 15 minutes.",
+        "Whisk the yolks, garlic and mustard, then add the sunflower oil drop by drop until thick.",
+        "Serve the fish in its broth with the sauce on the side."
+    ],
+    "notes": [
+        "The sauce keeps for one day in the fridge."
+    ],
+    "sourceUrl": null,
+    "heroImage": null,
+    "provenance": "TEXT_RULES"
+}

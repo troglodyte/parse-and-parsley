@@ -1,0 +1,60 @@
+CREATE TABLE Recipe (
+    id TEXT NOT NULL PRIMARY KEY,
+    title TEXT NOT NULL,
+    sourceUrl TEXT,
+    sourceKind TEXT NOT NULL,
+    provenance TEXT NOT NULL,
+    attribution TEXT,
+    yield TEXT,
+    prepTime TEXT,
+    cookTime TEXT,
+    totalTime TEXT,
+    description TEXT,
+    heroImage TEXT,
+    rating INTEGER NOT NULL DEFAULT 0,
+    notes TEXT NOT NULL DEFAULT '',
+    archived INTEGER NOT NULL DEFAULT 0,
+    createdAt INTEGER NOT NULL,
+    updatedAt INTEGER NOT NULL
+);
+
+insert:
+INSERT INTO Recipe(id, title, sourceUrl, sourceKind, provenance, attribution, yield, prepTime, cookTime, totalTime,
+    description, heroImage, rating, notes, archived, createdAt, updatedAt)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+updateFields:
+UPDATE Recipe SET title = ?, sourceUrl = ?, sourceKind = ?, provenance = ?, attribution = ?, yield = ?,
+    prepTime = ?, cookTime = ?, totalTime = ?, description = ?, heroImage = ?, rating = ?, notes = ?,
+    archived = ?, updatedAt = ?
+WHERE id = ?;
+
+touch:
+UPDATE Recipe SET updatedAt = ? WHERE id = ?;
+
+setRating:
+UPDATE Recipe SET rating = ?, updatedAt = ? WHERE id = ?;
+
+setArchived:
+UPDATE Recipe SET archived = ?, updatedAt = ? WHERE id = ?;
+
+setHeroImage:
+UPDATE Recipe SET heroImage = ?, updatedAt = ? WHERE id = ?;
+
+selectById:
+SELECT * FROM Recipe WHERE id = ?;
+
+updateTimes:
+SELECT id, updatedAt FROM Recipe;
+
+deleteById:
+DELETE FROM Recipe WHERE id = ?;
+
+librarySummaries:
+SELECT r.id, r.title, r.heroImage, r.totalTime, r.rating, r.archived, r.sourceKind, r.createdAt, r.updatedAt,
+    (SELECT COUNT(*) FROM CookedEvent c WHERE c.recipeId = r.id) AS cookedCount,
+    (SELECT MAX(c.cookedAt) FROM CookedEvent c WHERE c.recipeId = r.id) AS lastCookedAt,
+    COALESCE((SELECT group_concat(t.name, char(10)) FROM RecipeTag rt JOIN Tag t ON t.id = rt.tagId WHERE rt.recipeId = r.id), '') AS tags,
+    COALESCE((SELECT group_concat(i.raw, char(10)) FROM Ingredient i WHERE i.recipeId = r.id), '') AS ingredientText
+FROM Recipe r
+ORDER BY r.createdAt DESC, r.title COLLATE NOCASE;

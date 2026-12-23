@@ -1,0 +1,72 @@
+{
+    "title": "Beef Curry with Rice",
+    "yield": "Serves 6",
+    "totalTime": "1 hour 30 minutes",
+    "description": "A mild, thick curry with potatoes and carrots.",
+    "ingredientGroups": [
+        {
+            "name": null,
+            "items": [
+                {
+                    "raw": "2 pounds beef chuck, cubed",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "2 onions, sliced",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "3 carrots, cut in chunks",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "3 potatoes, cut in chunks",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "2 tablespoons curry powder",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "4 cups beef broth",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "2 cups rice",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                }
+            ]
+        }
+    ],
+    "steps": [
+        "Brown the beef, then soften the onions in the same pot with the curry powder.",
+        "Add the broth and simmer for 45 minutes.",
+        "Add the carrots and potatoes and cook until tender, about 25 minutes.",
+        "Serve over cooked rice."
+    ],
+    "notes": [],
+    "sourceUrl": null,
+    "heroImage": null,
+    "provenance": "TEXT_RULES"
+}

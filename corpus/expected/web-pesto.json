@@ -1,0 +1,78 @@
+{
+    "title": "Pesto Pasta Salad",
+    "yield": "Serves 4",
+    "totalTime": "25 minutes",
+    "description": "Bow ties in bright basil pesto, good warm or cold.",
+    "ingredientGroups": [
+        {
+            "name": null,
+            "items": [
+                {
+                    "raw": "12 ounces bow tie pasta",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "2 cups basil leaves",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1/4 cup pine nuts",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1 clove garlic",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "2 ounces Parmesan cheese, grated",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1/2 cup olive oil",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1 pint cherry tomatoes, halved",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "2 cups salad greens",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                }
+            ]
+        }
+    ],
+    "steps": [
+        "Cook the pasta in salted water, drain and let it cool a little.",
+        "Blend the basil, pine nuts, garlic, cheese and oil into a rough pesto.",
+        "Toss the pasta with the pesto and tomatoes and serve over the greens."
+    ],
+    "notes": [],
+    "sourceUrl": null,
+    "heroImage": null,
+    "provenance": "TEXT_RULES"
+}

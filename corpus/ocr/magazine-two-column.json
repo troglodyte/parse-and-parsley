@@ -1,0 +1,1204 @@
+{
+ "pages": [
+  {
+   "width": 1600,
+   "height": 2200,
+   "lines": [
+    {
+     "text": "Mushroom and Barley Stew with Kale",
+     "box": {
+      "left": 100,
+      "top": 100,
+      "right": 1256,
+      "bottom": 160
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Mushroom",
+       "box": {
+        "left": 100,
+        "top": 100,
+        "right": 372,
+        "bottom": 160
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 406,
+        "top": 100,
+        "right": 508,
+        "bottom": 160
+       }
+      },
+      {
+       "text": "Barley",
+       "box": {
+        "left": 542,
+        "top": 100,
+        "right": 746,
+        "bottom": 160
+       }
+      },
+      {
+       "text": "Stew",
+       "box": {
+        "left": 780,
+        "top": 100,
+        "right": 916,
+        "bottom": 160
+       }
+      },
+      {
+       "text": "with",
+       "box": {
+        "left": 950,
+        "top": 100,
+        "right": 1086,
+        "bottom": 160
+       }
+      },
+      {
+       "text": "Kale",
+       "box": {
+        "left": 1120,
+        "top": 100,
+        "right": 1256,
+        "bottom": 160
+       }
+      }
+     ]
+    },
+    {
+     "text": "Serves 4",
+     "box": {
+      "left": 100,
+      "top": 200,
+      "right": 252,
+      "bottom": 234
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Serves",
+       "box": {
+        "left": 100,
+        "top": 200,
+        "right": 214,
+        "bottom": 234
+       }
+      },
+      {
+       "text": "4",
+       "box": {
+        "left": 233,
+        "top": 200,
+        "right": 252,
+        "bottom": 234
+       }
+      }
+     ]
+    },
+    {
+     "text": "Ingredients",
+     "box": {
+      "left": 100,
+      "top": 300,
+      "right": 309,
+      "bottom": 334
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Ingredients",
+       "box": {
+        "left": 100,
+        "top": 300,
+        "right": 309,
+        "bottom": 334
+       }
+      }
+     ]
+    },
+    {
+     "text": "Method",
+     "box": {
+      "left": 860,
+      "top": 300,
+      "right": 974,
+      "bottom": 334
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Method",
+       "box": {
+        "left": 860,
+        "top": 300,
+        "right": 974,
+        "bottom": 334
+       }
+      }
+     ]
+    },
+    {
+     "text": "2 tablespoons unsalted butter",
+     "box": {
+      "left": 100,
+      "top": 360,
+      "right": 651,
+      "bottom": 394
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "2",
+       "box": {
+        "left": 100,
+        "top": 360,
+        "right": 119,
+        "bottom": 394
+       }
+      },
+      {
+       "text": "tablespoons",
+       "box": {
+        "left": 138,
+        "top": 360,
+        "right": 347,
+        "bottom": 394
+       }
+      },
+      {
+       "text": "unsalted",
+       "box": {
+        "left": 366,
+        "top": 360,
+        "right": 518,
+        "bottom": 394
+       }
+      },
+      {
+       "text": "butter",
+       "box": {
+        "left": 537,
+        "top": 360,
+        "right": 651,
+        "bottom": 394
+       }
+      }
+     ]
+    },
+    {
+     "text": "1 pound brown mushrooms,",
+     "box": {
+      "left": 100,
+      "top": 436,
+      "right": 556,
+      "bottom": 470
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1",
+       "box": {
+        "left": 100,
+        "top": 436,
+        "right": 119,
+        "bottom": 470
+       }
+      },
+      {
+       "text": "pound",
+       "box": {
+        "left": 138,
+        "top": 436,
+        "right": 233,
+        "bottom": 470
+       }
+      },
+      {
+       "text": "brown",
+       "box": {
+        "left": 252,
+        "top": 436,
+        "right": 347,
+        "bottom": 470
+       }
+      },
+      {
+       "text": "mushrooms,",
+       "box": {
+        "left": 366,
+        "top": 436,
+        "right": 556,
+        "bottom": 470
+       }
+      }
+     ]
+    },
+    {
+     "text": "stems trimmed",
+     "box": {
+      "left": 100,
+      "top": 476,
+      "right": 347,
+      "bottom": 510
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "stems",
+       "box": {
+        "left": 100,
+        "top": 476,
+        "right": 195,
+        "bottom": 510
+       }
+      },
+      {
+       "text": "trimmed",
+       "box": {
+        "left": 214,
+        "top": 476,
+        "right": 347,
+        "bottom": 510
+       }
+      }
+     ]
+    },
+    {
+     "text": "1 leek, sliced thin",
+     "box": {
+      "left": 100,
+      "top": 552,
+      "right": 461,
+      "bottom": 586
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1",
+       "box": {
+        "left": 100,
+        "top": 552,
+        "right": 119,
+        "bottom": 586
+       }
+      },
+      {
+       "text": "leek,",
+       "box": {
+        "left": 138,
+        "top": 552,
+        "right": 233,
+        "bottom": 586
+       }
+      },
+      {
+       "text": "sliced",
+       "box": {
+        "left": 252,
+        "top": 552,
+        "right": 366,
+        "bottom": 586
+       }
+      },
+      {
+       "text": "thin",
+       "box": {
+        "left": 385,
+        "top": 552,
+        "right": 461,
+        "bottom": 586
+       }
+      }
+     ]
+    },
+    {
+     "text": "2 celery ribs, chopped fine",
+     "box": {
+      "left": 100,
+      "top": 628,
+      "right": 613,
+      "bottom": 662
+     },
+     "confidence": 0.41,
+     "elements": [
+      {
+       "text": "2",
+       "box": {
+        "left": 100,
+        "top": 628,
+        "right": 119,
+        "bottom": 662
+       }
+      },
+      {
+       "text": "celery",
+       "box": {
+        "left": 138,
+        "top": 628,
+        "right": 252,
+        "bottom": 662
+       }
+      },
+      {
+       "text": "ribs,",
+       "box": {
+        "left": 271,
+        "top": 628,
+        "right": 366,
+        "bottom": 662
+       }
+      },
+      {
+       "text": "chopped",
+       "box": {
+        "left": 385,
+        "top": 628,
+        "right": 518,
+        "bottom": 662
+       }
+      },
+      {
+       "text": "fine",
+       "box": {
+        "left": 537,
+        "top": 628,
+        "right": 613,
+        "bottom": 662
+       }
+      }
+     ]
+    },
+    {
+     "text": "1/2 teaspoon smoked sweet",
+     "box": {
+      "left": 100,
+      "top": 704,
+      "right": 575,
+      "bottom": 738
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1/2",
+       "box": {
+        "left": 100,
+        "top": 704,
+        "right": 157,
+        "bottom": 738
+       }
+      },
+      {
+       "text": "teaspoon",
+       "box": {
+        "left": 176,
+        "top": 704,
+        "right": 328,
+        "bottom": 738
+       }
+      },
+      {
+       "text": "smoked",
+       "box": {
+        "left": 347,
+        "top": 704,
+        "right": 461,
+        "bottom": 738
+       }
+      },
+      {
+       "text": "sweet",
+       "box": {
+        "left": 480,
+        "top": 704,
+        "right": 575,
+        "bottom": 738
+       }
+      }
+     ]
+    },
+    {
+     "text": "paprika",
+     "box": {
+      "left": 100,
+      "top": 744,
+      "right": 233,
+      "bottom": 778
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "paprika",
+       "box": {
+        "left": 100,
+        "top": 744,
+        "right": 233,
+        "bottom": 778
+       }
+      }
+     ]
+    },
+    {
+     "text": "5 cups vegetable broth",
+     "box": {
+      "left": 100,
+      "top": 820,
+      "right": 518,
+      "bottom": 854
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "5",
+       "box": {
+        "left": 100,
+        "top": 820,
+        "right": 119,
+        "bottom": 854
+       }
+      },
+      {
+       "text": "cups",
+       "box": {
+        "left": 138,
+        "top": 820,
+        "right": 214,
+        "bottom": 854
+       }
+      },
+      {
+       "text": "vegetable",
+       "box": {
+        "left": 233,
+        "top": 820,
+        "right": 404,
+        "bottom": 854
+       }
+      },
+      {
+       "text": "broth",
+       "box": {
+        "left": 423,
+        "top": 820,
+        "right": 518,
+        "bottom": 854
+       }
+      }
+     ]
+    },
+    {
+     "text": "1 (14-ounce) can chopped",
+     "box": {
+      "left": 100,
+      "top": 896,
+      "right": 556,
+      "bottom": 930
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1",
+       "box": {
+        "left": 100,
+        "top": 896,
+        "right": 119,
+        "bottom": 930
+       }
+      },
+      {
+       "text": "(14-ounce)",
+       "box": {
+        "left": 138,
+        "top": 896,
+        "right": 328,
+        "bottom": 930
+       }
+      },
+      {
+       "text": "can",
+       "box": {
+        "left": 347,
+        "top": 896,
+        "right": 404,
+        "bottom": 930
+       }
+      },
+      {
+       "text": "chopped",
+       "box": {
+        "left": 423,
+        "top": 896,
+        "right": 556,
+        "bottom": 930
+       }
+      }
+     ]
+    },
+    {
+     "text": "tomatoes, drained",
+     "box": {
+      "left": 100,
+      "top": 936,
+      "right": 423,
+      "bottom": 970
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "tomatoes,",
+       "box": {
+        "left": 100,
+        "top": 936,
+        "right": 271,
+        "bottom": 970
+       }
+      },
+      {
+       "text": "drained",
+       "box": {
+        "left": 290,
+        "top": 936,
+        "right": 423,
+        "bottom": 970
+       }
+      }
+     ]
+    },
+    {
+     "text": "1 Melt butter in a wide pot on",
+     "box": {
+      "left": 860,
+      "top": 360,
+      "right": 1430,
+      "bottom": 394
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1",
+       "box": {
+        "left": 860,
+        "top": 360,
+        "right": 879,
+        "bottom": 394
+       }
+      },
+      {
+       "text": "Melt",
+       "box": {
+        "left": 898,
+        "top": 360,
+        "right": 974,
+        "bottom": 394
+       }
+      },
+      {
+       "text": "butter",
+       "box": {
+        "left": 993,
+        "top": 360,
+        "right": 1107,
+        "bottom": 394
+       }
+      },
+      {
+       "text": "in",
+       "box": {
+        "left": 1126,
+        "top": 360,
+        "right": 1164,
+        "bottom": 394
+       }
+      },
+      {
+       "text": "a",
+       "box": {
+        "left": 1183,
+        "top": 360,
+        "right": 1202,
+        "bottom": 394
+       }
+      },
+      {
+       "text": "wide",
+       "box": {
+        "left": 1221,
+        "top": 360,
+        "right": 1297,
+        "bottom": 394
+       }
+      },
+      {
+       "text": "pot",
+       "box": {
+        "left": 1316,
+        "top": 360,
+        "right": 1373,
+        "bottom": 394
+       }
+      },
+      {
+       "text": "on",
+       "box": {
+        "left": 1392,
+        "top": 360,
+        "right": 1430,
+        "bottom": 394
+       }
+      }
+     ]
+    },
+    {
+     "text": "a low flame until it foams up.",
+     "box": {
+      "left": 860,
+      "top": 400,
+      "right": 1430,
+      "bottom": 434
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "a",
+       "box": {
+        "left": 860,
+        "top": 400,
+        "right": 879,
+        "bottom": 434
+       }
+      },
+      {
+       "text": "low",
+       "box": {
+        "left": 898,
+        "top": 400,
+        "right": 955,
+        "bottom": 434
+       }
+      },
+      {
+       "text": "flame",
+       "box": {
+        "left": 974,
+        "top": 400,
+        "right": 1069,
+        "bottom": 434
+       }
+      },
+      {
+       "text": "until",
+       "box": {
+        "left": 1088,
+        "top": 400,
+        "right": 1183,
+        "bottom": 434
+       }
+      },
+      {
+       "text": "it",
+       "box": {
+        "left": 1202,
+        "top": 400,
+        "right": 1240,
+        "bottom": 434
+       }
+      },
+      {
+       "text": "foams",
+       "box": {
+        "left": 1259,
+        "top": 400,
+        "right": 1354,
+        "bottom": 434
+       }
+      },
+      {
+       "text": "up.",
+       "box": {
+        "left": 1373,
+        "top": 400,
+        "right": 1430,
+        "bottom": 434
+       }
+      }
+     ]
+    },
+    {
+     "text": "2 Tip in the mushrooms and stir",
+     "box": {
+      "left": 860,
+      "top": 476,
+      "right": 1449,
+      "bottom": 510
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "2",
+       "box": {
+        "left": 860,
+        "top": 476,
+        "right": 879,
+        "bottom": 510
+       }
+      },
+      {
+       "text": "Tip",
+       "box": {
+        "left": 898,
+        "top": 476,
+        "right": 955,
+        "bottom": 510
+       }
+      },
+      {
+       "text": "in",
+       "box": {
+        "left": 974,
+        "top": 476,
+        "right": 1012,
+        "bottom": 510
+       }
+      },
+      {
+       "text": "the",
+       "box": {
+        "left": 1031,
+        "top": 476,
+        "right": 1088,
+        "bottom": 510
+       }
+      },
+      {
+       "text": "mushrooms",
+       "box": {
+        "left": 1107,
+        "top": 476,
+        "right": 1278,
+        "bottom": 510
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 1297,
+        "top": 476,
+        "right": 1354,
+        "bottom": 510
+       }
+      },
+      {
+       "text": "stir",
+       "box": {
+        "left": 1373,
+        "top": 476,
+        "right": 1449,
+        "bottom": 510
+       }
+      }
+     ]
+    },
+    {
+     "text": "every so often until they shrink",
+     "box": {
+      "left": 860,
+      "top": 516,
+      "right": 1468,
+      "bottom": 550
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "every",
+       "box": {
+        "left": 860,
+        "top": 516,
+        "right": 955,
+        "bottom": 550
+       }
+      },
+      {
+       "text": "so",
+       "box": {
+        "left": 974,
+        "top": 516,
+        "right": 1012,
+        "bottom": 550
+       }
+      },
+      {
+       "text": "often",
+       "box": {
+        "left": 1031,
+        "top": 516,
+        "right": 1126,
+        "bottom": 550
+       }
+      },
+      {
+       "text": "until",
+       "box": {
+        "left": 1145,
+        "top": 516,
+        "right": 1240,
+        "bottom": 550
+       }
+      },
+      {
+       "text": "they",
+       "box": {
+        "left": 1259,
+        "top": 516,
+        "right": 1335,
+        "bottom": 550
+       }
+      },
+      {
+       "text": "shrink",
+       "box": {
+        "left": 1354,
+        "top": 516,
+        "right": 1468,
+        "bottom": 550
+       }
+      }
+     ]
+    },
+    {
+     "text": "and turn brown, about 9 minutes.",
+     "box": {
+      "left": 860,
+      "top": 556,
+      "right": 1468,
+      "bottom": 590
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "and",
+       "box": {
+        "left": 860,
+        "top": 556,
+        "right": 917,
+        "bottom": 590
+       }
+      },
+      {
+       "text": "turn",
+       "box": {
+        "left": 936,
+        "top": 556,
+        "right": 1012,
+        "bottom": 590
+       }
+      },
+      {
+       "text": "brown,",
+       "box": {
+        "left": 1031,
+        "top": 556,
+        "right": 1145,
+        "bottom": 590
+       }
+      },
+      {
+       "text": "about",
+       "box": {
+        "left": 1164,
+        "top": 556,
+        "right": 1259,
+        "bottom": 590
+       }
+      },
+      {
+       "text": "9",
+       "box": {
+        "left": 1278,
+        "top": 556,
+        "right": 1297,
+        "bottom": 590
+       }
+      },
+      {
+       "text": "minutes.",
+       "box": {
+        "left": 1316,
+        "top": 556,
+        "right": 1468,
+        "bottom": 590
+       }
+      }
+     ]
+    },
+    {
+     "text": "3 Pour in broth and tomatoes, then",
+     "box": {
+      "left": 860,
+      "top": 632,
+      "right": 1506,
+      "bottom": 666
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "3",
+       "box": {
+        "left": 860,
+        "top": 632,
+        "right": 879,
+        "bottom": 666
+       }
+      },
+      {
+       "text": "Pour",
+       "box": {
+        "left": 898,
+        "top": 632,
+        "right": 974,
+        "bottom": 666
+       }
+      },
+      {
+       "text": "in",
+       "box": {
+        "left": 993,
+        "top": 632,
+        "right": 1031,
+        "bottom": 666
+       }
+      },
+      {
+       "text": "broth",
+       "box": {
+        "left": 1050,
+        "top": 632,
+        "right": 1145,
+        "bottom": 666
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 1164,
+        "top": 632,
+        "right": 1221,
+        "bottom": 666
+       }
+      },
+      {
+       "text": "tomatoes,",
+       "box": {
+        "left": 1240,
+        "top": 632,
+        "right": 1411,
+        "bottom": 666
+       }
+      },
+      {
+       "text": "then",
+       "box": {
+        "left": 1430,
+        "top": 632,
+        "right": 1506,
+        "bottom": 666
+       }
+      }
+     ]
+    },
+    {
+     "text": "add barley. Cover and cook",
+     "box": {
+      "left": 860,
+      "top": 672,
+      "right": 1354,
+      "bottom": 706
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "add",
+       "box": {
+        "left": 860,
+        "top": 672,
+        "right": 917,
+        "bottom": 706
+       }
+      },
+      {
+       "text": "barley.",
+       "box": {
+        "left": 936,
+        "top": 672,
+        "right": 1069,
+        "bottom": 706
+       }
+      },
+      {
+       "text": "Cover",
+       "box": {
+        "left": 1088,
+        "top": 672,
+        "right": 1183,
+        "bottom": 706
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 1202,
+        "top": 672,
+        "right": 1259,
+        "bottom": 706
+       }
+      },
+      {
+       "text": "cook",
+       "box": {
+        "left": 1278,
+        "top": 672,
+        "right": 1354,
+        "bottom": 706
+       }
+      }
+     ]
+    },
+    {
+     "text": "gently for 35 minutes.",
+     "box": {
+      "left": 860,
+      "top": 712,
+      "right": 1278,
+      "bottom": 746
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "gently",
+       "box": {
+        "left": 860,
+        "top": 712,
+        "right": 974,
+        "bottom": 746
+       }
+      },
+      {
+       "text": "for",
+       "box": {
+        "left": 993,
+        "top": 712,
+        "right": 1050,
+        "bottom": 746
+       }
+      },
+      {
+       "text": "35",
+       "box": {
+        "left": 1069,
+        "top": 712,
+        "right": 1107,
+        "bottom": 746
+       }
+      },
+      {
+       "text": "minutes.",
+       "box": {
+        "left": 1126,
+        "top": 712,
+        "right": 1278,
+        "bottom": 746
+       }
+      }
+     ]
+    },
+    {
+     "text": "4 Fold in the kale to wilt. Serve.",
+     "box": {
+      "left": 860,
+      "top": 788,
+      "right": 1506,
+      "bottom": 822
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "4",
+       "box": {
+        "left": 860,
+        "top": 788,
+        "right": 879,
+        "bottom": 822
+       }
+      },
+      {
+       "text": "Fold",
+       "box": {
+        "left": 898,
+        "top": 788,
+        "right": 974,
+        "bottom": 822
+       }
+      },
+      {
+       "text": "in",
+       "box": {
+        "left": 993,
+        "top": 788,
+        "right": 1031,
+        "bottom": 822
+       }
+      },
+      {
+       "text": "the",
+       "box": {
+        "left": 1050,
+        "top": 788,
+        "right": 1107,
+        "bottom": 822
+       }
+      },
+      {
+       "text": "kale",
+       "box": {
+        "left": 1126,
+        "top": 788,
+        "right": 1202,
+        "bottom": 822
+       }
+      },
+      {
+       "text": "to",
+       "box": {
+        "left": 1221,
+        "top": 788,
+        "right": 1259,
+        "bottom": 822
+       }
+      },
+      {
+       "text": "wilt.",
+       "box": {
+        "left": 1278,
+        "top": 788,
+        "right": 1373,
+        "bottom": 822
+       }
+      },
+      {
+       "text": "Serve.",
+       "box": {
+        "left": 1392,
+        "top": 788,
+        "right": 1506,
+        "bottom": 822
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

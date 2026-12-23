@@ -1,0 +1,92 @@
+{
+    "title": "Roast Chicken with Fennel and Olives",
+    "yield": "Serves 4",
+    "totalTime": "1 hour 20 minutes",
+    "description": "The fennel cooks in the chicken juices and turns soft and sweet.",
+    "ingredientGroups": [
+        {
+            "name": null,
+            "items": [
+                {
+                    "raw": "8 bone-in chicken thighs",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "2 fennel bulbs, cut into wedges",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1 red onion, cut into wedges",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "3 tablespoons olive oil",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1 lemon, sliced thin",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "½ cup green olives, pitted",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "⅓ cup dry white wine",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "2 teaspoons kosher salt",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1 teaspoon freshly ground black pepper",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "3–4 sprigs fresh rosemary",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                }
+            ]
+        }
+    ],
+    "steps": [
+        "Heat the oven to 400°F. Toss the fennel, onion and lemon with half the oil and salt in a roasting pan.",
+        "Rub the chicken with the rest of the oil and salt and the pepper. Set it on the vegetables, skin side up, with the rosemary.",
+        "Roast for 40 minutes. Pour in the wine, scatter the olives and roast for 15 minutes more, until the skin is crisp."
+    ],
+    "notes": [],
+    "sourceUrl": null,
+    "heroImage": null,
+    "provenance": "LAYOUT_RULES"
+}

@@ -1,0 +1,12 @@
+corpus/sources/
+.gradle/
+build/
+local.properties
+.idea/
+*.apk
+.env
+*.jks
+*.keystore
+/run/
+/tools/
+.claude/worktrees/

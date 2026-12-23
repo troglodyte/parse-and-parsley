@@ -1,0 +1,132 @@
+{
+    "title": "Red Lentil and Squash Stew",
+    "yield": "Serves 6",
+    "totalTime": "55 minutes",
+    "description": "The lentils fall apart and thicken the stew, so it needs no flour or cream.",
+    "ingredientGroups": [
+        {
+            "name": null,
+            "items": [
+                {
+                    "raw": "2 tablespoons vegetable oil",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1 large onion, chopped",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "4 garlic cloves, minced",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1 tablespoon grated fresh ginger",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "2 teaspoons ground cumin",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "½ teaspoon ground turmeric",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "¼ teaspoon cayenne pepper",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1½ cups red lentils, picked over and rinsed",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1 small butternut squash, peeled and cut into 1-inch chunks",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1 (14.5-ounce) can diced tomatoes",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "5 cups vegetable broth",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1¼ teaspoons table salt, divided",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "2 tablespoons lime juice",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                }
+            ]
+        },
+        {
+            "name": "Topping",
+            "items": [
+                {
+                    "raw": "½ cup plain yogurt",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "¼ cup chopped fresh cilantro",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                }
+            ]
+        }
+    ],
+    "steps": [
+        "Warm the oil in a large pot and soften the onion with ½ teaspoon salt for 8 minutes. Stir in the garlic, ginger and spices for 1 minute.",
+        "Add the lentils, squash, tomatoes, broth and remaining salt. Simmer, partly covered, for 30 minutes, stirring now and then so the lentils do not catch.",
+        "Stir in the lime juice. Serve with yogurt and cilantro."
+    ],
+    "notes": [],
+    "sourceUrl": null,
+    "heroImage": null,
+    "provenance": "LAYOUT_RULES"
+}

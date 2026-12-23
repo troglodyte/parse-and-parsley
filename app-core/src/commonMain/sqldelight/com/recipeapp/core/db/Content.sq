@@ -1,0 +1,61 @@
+CREATE TABLE IngredientGroup (
+    id TEXT NOT NULL PRIMARY KEY,
+    recipeId TEXT NOT NULL,
+    position INTEGER NOT NULL,
+    name TEXT,
+    updatedAt INTEGER NOT NULL
+);
+CREATE INDEX IngredientGroup_recipe ON IngredientGroup(recipeId);
+
+CREATE TABLE Ingredient (
+    id TEXT NOT NULL PRIMARY KEY,
+    groupId TEXT NOT NULL,
+    recipeId TEXT NOT NULL,
+    position INTEGER NOT NULL,
+    raw TEXT NOT NULL,
+    quantityMin REAL,
+    quantityMax REAL,
+    unit TEXT,
+    name TEXT,
+    preparation TEXT,
+    category TEXT,
+    updatedAt INTEGER NOT NULL
+);
+CREATE INDEX Ingredient_recipe ON Ingredient(recipeId);
+
+CREATE TABLE Step (
+    id TEXT NOT NULL PRIMARY KEY,
+    recipeId TEXT NOT NULL,
+    position INTEGER NOT NULL,
+    text TEXT NOT NULL,
+    updatedAt INTEGER NOT NULL
+);
+CREATE INDEX Step_recipe ON Step(recipeId);
+
+insertGroup:
+INSERT INTO IngredientGroup(id, recipeId, position, name, updatedAt) VALUES (?, ?, ?, ?, ?);
+
+insertIngredient:
+INSERT INTO Ingredient(id, groupId, recipeId, position, raw, quantityMin, quantityMax, unit, name, preparation, category, updatedAt)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+insertStep:
+INSERT INTO Step(id, recipeId, position, text, updatedAt) VALUES (?, ?, ?, ?, ?);
+
+groupsFor:
+SELECT * FROM IngredientGroup WHERE recipeId = ? ORDER BY position;
+
+ingredientsFor:
+SELECT * FROM Ingredient WHERE recipeId = ? ORDER BY position;
+
+stepsFor:
+SELECT * FROM Step WHERE recipeId = ? ORDER BY position;
+
+deleteContentGroups:
+DELETE FROM IngredientGroup WHERE recipeId = ?;
+
+deleteContentIngredients:
+DELETE FROM Ingredient WHERE recipeId = ?;
+
+deleteContentSteps:
+DELETE FROM Step WHERE recipeId = ?;

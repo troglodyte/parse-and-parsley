@@ -1,0 +1,1081 @@
+{
+ "pages": [
+  {
+   "width": 1600,
+   "height": 2400,
+   "lines": [
+    {
+     "text": "Chocolate Layer Cake",
+     "box": {
+      "left": 100,
+      "top": 100,
+      "right": 329,
+      "bottom": 134
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Chocolate",
+       "box": {
+        "left": 100,
+        "top": 100,
+        "right": 198,
+        "bottom": 134
+       }
+      },
+      {
+       "text": "Layer",
+       "box": {
+        "left": 209,
+        "top": 100,
+        "right": 263,
+        "bottom": 134
+       }
+      },
+      {
+       "text": "Cake",
+       "box": {
+        "left": 274,
+        "top": 100,
+        "right": 318,
+        "bottom": 134
+       }
+      }
+     ]
+    },
+    {
+     "text": "Serves 12",
+     "box": {
+      "left": 100,
+      "top": 190,
+      "right": 203,
+      "bottom": 224
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Serves",
+       "box": {
+        "left": 100,
+        "top": 190,
+        "right": 161,
+        "bottom": 224
+       }
+      },
+      {
+       "text": "12",
+       "box": {
+        "left": 172,
+        "top": 190,
+        "right": 192,
+        "bottom": 224
+       }
+      }
+     ]
+    },
+    {
+     "text": "Ingredients",
+     "box": {
+      "left": 100,
+      "top": 280,
+      "right": 226,
+      "bottom": 314
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Ingredients",
+       "box": {
+        "left": 100,
+        "top": 280,
+        "right": 215,
+        "bottom": 314
+       }
+      }
+     ]
+    },
+    {
+     "text": "2 cups all-purpose flour",
+     "box": {
+      "left": 100,
+      "top": 350,
+      "right": 375,
+      "bottom": 384
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "2",
+       "box": {
+        "left": 100,
+        "top": 350,
+        "right": 111,
+        "bottom": 384
+       }
+      },
+      {
+       "text": "cups",
+       "box": {
+        "left": 122,
+        "top": 350,
+        "right": 166,
+        "bottom": 384
+       }
+      },
+      {
+       "text": "all-purpose",
+       "box": {
+        "left": 177,
+        "top": 350,
+        "right": 298,
+        "bottom": 384
+       }
+      },
+      {
+       "text": "flour",
+       "box": {
+        "left": 309,
+        "top": 350,
+        "right": 364,
+        "bottom": 384
+       }
+      }
+     ]
+    },
+    {
+     "text": "1 3/4 cups sugar",
+     "box": {
+      "left": 100,
+      "top": 440,
+      "right": 283,
+      "bottom": 474
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1",
+       "box": {
+        "left": 100,
+        "top": 440,
+        "right": 110,
+        "bottom": 474
+       }
+      },
+      {
+       "text": "3/4",
+       "box": {
+        "left": 121,
+        "top": 440,
+        "right": 153,
+        "bottom": 474
+       }
+      },
+      {
+       "text": "cups",
+       "box": {
+        "left": 164,
+        "top": 440,
+        "right": 207,
+        "bottom": 474
+       }
+      },
+      {
+       "text": "sugar",
+       "box": {
+        "left": 218,
+        "top": 440,
+        "right": 272,
+        "bottom": 474
+       }
+      }
+     ]
+    },
+    {
+     "text": "3/4 cup cocoa powder",
+     "box": {
+      "left": 100,
+      "top": 530,
+      "right": 329,
+      "bottom": 564
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "3/4",
+       "box": {
+        "left": 100,
+        "top": 530,
+        "right": 132,
+        "bottom": 564
+       }
+      },
+      {
+       "text": "cup",
+       "box": {
+        "left": 143,
+        "top": 530,
+        "right": 176,
+        "bottom": 564
+       }
+      },
+      {
+       "text": "cocoa",
+       "box": {
+        "left": 187,
+        "top": 530,
+        "right": 241,
+        "bottom": 564
+       }
+      },
+      {
+       "text": "powder",
+       "box": {
+        "left": 252,
+        "top": 530,
+        "right": 318,
+        "bottom": 564
+       }
+      }
+     ]
+    },
+    {
+     "text": "2 large eggs",
+     "box": {
+      "left": 100,
+      "top": 620,
+      "right": 237,
+      "bottom": 654
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "2",
+       "box": {
+        "left": 100,
+        "top": 620,
+        "right": 110,
+        "bottom": 654
+       }
+      },
+      {
+       "text": "large",
+       "box": {
+        "left": 121,
+        "top": 620,
+        "right": 173,
+        "bottom": 654
+       }
+      },
+      {
+       "text": "eggs",
+       "box": {
+        "left": 184,
+        "top": 620,
+        "right": 226,
+        "bottom": 654
+       }
+      }
+     ]
+    },
+    {
+     "text": "1 cup buttermilk",
+     "box": {
+      "left": 100,
+      "top": 710,
+      "right": 283,
+      "bottom": 744
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1",
+       "box": {
+        "left": 100,
+        "top": 710,
+        "right": 110,
+        "bottom": 744
+       }
+      },
+      {
+       "text": "cup",
+       "box": {
+        "left": 121,
+        "top": 710,
+        "right": 153,
+        "bottom": 744
+       }
+      },
+      {
+       "text": "buttermilk",
+       "box": {
+        "left": 164,
+        "top": 710,
+        "right": 272,
+        "bottom": 744
+       }
+      }
+     ]
+    },
+    {
+     "text": "Instructions",
+     "box": {
+      "left": 100,
+      "top": 800,
+      "right": 237,
+      "bottom": 834
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Instructions",
+       "box": {
+        "left": 100,
+        "top": 800,
+        "right": 226,
+        "bottom": 834
+       }
+      }
+     ]
+    },
+    {
+     "text": "1. Whisk the dry ingredients, then beat in the eggs and buttermilk.",
+     "box": {
+      "left": 100,
+      "top": 870,
+      "right": 869,
+      "bottom": 904
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1.",
+       "box": {
+        "left": 100,
+        "top": 870,
+        "right": 122,
+        "bottom": 904
+       }
+      },
+      {
+       "text": "Whisk",
+       "box": {
+        "left": 133,
+        "top": 870,
+        "right": 190,
+        "bottom": 904
+       }
+      },
+      {
+       "text": "the",
+       "box": {
+        "left": 201,
+        "top": 870,
+        "right": 235,
+        "bottom": 904
+       }
+      },
+      {
+       "text": "dry",
+       "box": {
+        "left": 247,
+        "top": 870,
+        "right": 280,
+        "bottom": 904
+       }
+      },
+      {
+       "text": "ingredients,",
+       "box": {
+        "left": 292,
+        "top": 870,
+        "right": 427,
+        "bottom": 904
+       }
+      },
+      {
+       "text": "then",
+       "box": {
+        "left": 439,
+        "top": 870,
+        "right": 484,
+        "bottom": 904
+       }
+      },
+      {
+       "text": "beat",
+       "box": {
+        "left": 495,
+        "top": 870,
+        "right": 541,
+        "bottom": 904
+       }
+      },
+      {
+       "text": "in",
+       "box": {
+        "left": 552,
+        "top": 870,
+        "right": 574,
+        "bottom": 904
+       }
+      },
+      {
+       "text": "the",
+       "box": {
+        "left": 586,
+        "top": 870,
+        "right": 620,
+        "bottom": 904
+       }
+      },
+      {
+       "text": "eggs",
+       "box": {
+        "left": 631,
+        "top": 870,
+        "right": 676,
+        "bottom": 904
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 688,
+        "top": 870,
+        "right": 721,
+        "bottom": 904
+       }
+      },
+      {
+       "text": "buttermilk.",
+       "box": {
+        "left": 733,
+        "top": 870,
+        "right": 857,
+        "bottom": 904
+       }
+      }
+     ]
+    },
+    {
+     "text": "2. Bake in two pans at 350 degrees until set.",
+     "box": {
+      "left": 100,
+      "top": 960,
+      "right": 616,
+      "bottom": 994
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "2.",
+       "box": {
+        "left": 100,
+        "top": 960,
+        "right": 122,
+        "bottom": 994
+       }
+      },
+      {
+       "text": "Bake",
+       "box": {
+        "left": 133,
+        "top": 960,
+        "right": 178,
+        "bottom": 994
+       }
+      },
+      {
+       "text": "in",
+       "box": {
+        "left": 189,
+        "top": 960,
+        "right": 212,
+        "bottom": 994
+       }
+      },
+      {
+       "text": "two",
+       "box": {
+        "left": 223,
+        "top": 960,
+        "right": 257,
+        "bottom": 994
+       }
+      },
+      {
+       "text": "pans",
+       "box": {
+        "left": 268,
+        "top": 960,
+        "right": 313,
+        "bottom": 994
+       }
+      },
+      {
+       "text": "at",
+       "box": {
+        "left": 324,
+        "top": 960,
+        "right": 346,
+        "bottom": 994
+       }
+      },
+      {
+       "text": "350",
+       "box": {
+        "left": 358,
+        "top": 960,
+        "right": 391,
+        "bottom": 994
+       }
+      },
+      {
+       "text": "degrees",
+       "box": {
+        "left": 402,
+        "top": 960,
+        "right": 481,
+        "bottom": 994
+       }
+      },
+      {
+       "text": "until",
+       "box": {
+        "left": 492,
+        "top": 960,
+        "right": 548,
+        "bottom": 994
+       }
+      },
+      {
+       "text": "set.",
+       "box": {
+        "left": 559,
+        "top": 960,
+        "right": 604,
+        "bottom": 994
+       }
+      }
+     ]
+    },
+    {
+     "text": "Vanilla Buttercream Frosting",
+     "box": {
+      "left": 100,
+      "top": 1070,
+      "right": 421,
+      "bottom": 1104
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Vanilla",
+       "box": {
+        "left": 100,
+        "top": 1070,
+        "right": 177,
+        "bottom": 1104
+       }
+      },
+      {
+       "text": "Buttercream",
+       "box": {
+        "left": 188,
+        "top": 1070,
+        "right": 310,
+        "bottom": 1104
+       }
+      },
+      {
+       "text": "Frosting",
+       "box": {
+        "left": 321,
+        "top": 1070,
+        "right": 409,
+        "bottom": 1104
+       }
+      }
+     ]
+    },
+    {
+     "text": "Makes 3 cups",
+     "box": {
+      "left": 100,
+      "top": 1160,
+      "right": 237,
+      "bottom": 1194
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Makes",
+       "box": {
+        "left": 100,
+        "top": 1160,
+        "right": 152,
+        "bottom": 1194
+       }
+      },
+      {
+       "text": "3",
+       "box": {
+        "left": 163,
+        "top": 1160,
+        "right": 173,
+        "bottom": 1194
+       }
+      },
+      {
+       "text": "cups",
+       "box": {
+        "left": 184,
+        "top": 1160,
+        "right": 226,
+        "bottom": 1194
+       }
+      }
+     ]
+    },
+    {
+     "text": "Ingredients",
+     "box": {
+      "left": 100,
+      "top": 1250,
+      "right": 226,
+      "bottom": 1284
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Ingredients",
+       "box": {
+        "left": 100,
+        "top": 1250,
+        "right": 215,
+        "bottom": 1284
+       }
+      }
+     ]
+    },
+    {
+     "text": "1 cup unsalted butter, softened",
+     "box": {
+      "left": 100,
+      "top": 1320,
+      "right": 455,
+      "bottom": 1354
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1",
+       "box": {
+        "left": 100,
+        "top": 1320,
+        "right": 111,
+        "bottom": 1354
+       }
+      },
+      {
+       "text": "cup",
+       "box": {
+        "left": 122,
+        "top": 1320,
+        "right": 155,
+        "bottom": 1354
+       }
+      },
+      {
+       "text": "unsalted",
+       "box": {
+        "left": 166,
+        "top": 1320,
+        "right": 255,
+        "bottom": 1354
+       }
+      },
+      {
+       "text": "butter,",
+       "box": {
+        "left": 266,
+        "top": 1320,
+        "right": 344,
+        "bottom": 1354
+       }
+      },
+      {
+       "text": "softened",
+       "box": {
+        "left": 355,
+        "top": 1320,
+        "right": 443,
+        "bottom": 1354
+       }
+      }
+     ]
+    },
+    {
+     "text": "4 cups confectioners sugar",
+     "box": {
+      "left": 100,
+      "top": 1410,
+      "right": 398,
+      "bottom": 1444
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "4",
+       "box": {
+        "left": 100,
+        "top": 1410,
+        "right": 111,
+        "bottom": 1444
+       }
+      },
+      {
+       "text": "cups",
+       "box": {
+        "left": 122,
+        "top": 1410,
+        "right": 166,
+        "bottom": 1444
+       }
+      },
+      {
+       "text": "confectioners",
+       "box": {
+        "left": 177,
+        "top": 1410,
+        "right": 320,
+        "bottom": 1444
+       }
+      },
+      {
+       "text": "sugar",
+       "box": {
+        "left": 331,
+        "top": 1410,
+        "right": 386,
+        "bottom": 1444
+       }
+      }
+     ]
+    },
+    {
+     "text": "2 tablespoons milk",
+     "box": {
+      "left": 100,
+      "top": 1500,
+      "right": 306,
+      "bottom": 1534
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "2",
+       "box": {
+        "left": 100,
+        "top": 1500,
+        "right": 110,
+        "bottom": 1534
+       }
+      },
+      {
+       "text": "tablespoons",
+       "box": {
+        "left": 121,
+        "top": 1500,
+        "right": 240,
+        "bottom": 1534
+       }
+      },
+      {
+       "text": "milk",
+       "box": {
+        "left": 251,
+        "top": 1500,
+        "right": 295,
+        "bottom": 1534
+       }
+      }
+     ]
+    },
+    {
+     "text": "1 teaspoon vanilla extract",
+     "box": {
+      "left": 100,
+      "top": 1590,
+      "right": 398,
+      "bottom": 1624
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1",
+       "box": {
+        "left": 100,
+        "top": 1590,
+        "right": 111,
+        "bottom": 1624
+       }
+      },
+      {
+       "text": "teaspoon",
+       "box": {
+        "left": 122,
+        "top": 1590,
+        "right": 210,
+        "bottom": 1624
+       }
+      },
+      {
+       "text": "vanilla",
+       "box": {
+        "left": 221,
+        "top": 1590,
+        "right": 298,
+        "bottom": 1624
+       }
+      },
+      {
+       "text": "extract",
+       "box": {
+        "left": 309,
+        "top": 1590,
+        "right": 386,
+        "bottom": 1624
+       }
+      }
+     ]
+    },
+    {
+     "text": "Instructions",
+     "box": {
+      "left": 100,
+      "top": 1680,
+      "right": 237,
+      "bottom": 1714
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Instructions",
+       "box": {
+        "left": 100,
+        "top": 1680,
+        "right": 226,
+        "bottom": 1714
+       }
+      }
+     ]
+    },
+    {
+     "text": "1. Beat the butter until fluffy, then beat in the sugar, milk and vanilla.",
+     "box": {
+      "left": 100,
+      "top": 1750,
+      "right": 949,
+      "bottom": 1784
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1.",
+       "box": {
+        "left": 100,
+        "top": 1750,
+        "right": 122,
+        "bottom": 1784
+       }
+      },
+      {
+       "text": "Beat",
+       "box": {
+        "left": 133,
+        "top": 1750,
+        "right": 179,
+        "bottom": 1784
+       }
+      },
+      {
+       "text": "the",
+       "box": {
+        "left": 190,
+        "top": 1750,
+        "right": 224,
+        "bottom": 1784
+       }
+      },
+      {
+       "text": "butter",
+       "box": {
+        "left": 235,
+        "top": 1750,
+        "right": 303,
+        "bottom": 1784
+       }
+      },
+      {
+       "text": "until",
+       "box": {
+        "left": 315,
+        "top": 1750,
+        "right": 371,
+        "bottom": 1784
+       }
+      },
+      {
+       "text": "fluffy,",
+       "box": {
+        "left": 383,
+        "top": 1750,
+        "right": 462,
+        "bottom": 1784
+       }
+      },
+      {
+       "text": "then",
+       "box": {
+        "left": 473,
+        "top": 1750,
+        "right": 518,
+        "bottom": 1784
+       }
+      },
+      {
+       "text": "beat",
+       "box": {
+        "left": 530,
+        "top": 1750,
+        "right": 575,
+        "bottom": 1784
+       }
+      },
+      {
+       "text": "in",
+       "box": {
+        "left": 586,
+        "top": 1750,
+        "right": 609,
+        "bottom": 1784
+       }
+      },
+      {
+       "text": "the",
+       "box": {
+        "left": 620,
+        "top": 1750,
+        "right": 654,
+        "bottom": 1784
+       }
+      },
+      {
+       "text": "sugar,",
+       "box": {
+        "left": 666,
+        "top": 1750,
+        "right": 733,
+        "bottom": 1784
+       }
+      },
+      {
+       "text": "milk",
+       "box": {
+        "left": 745,
+        "top": 1750,
+        "right": 790,
+        "bottom": 1784
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 801,
+        "top": 1750,
+        "right": 835,
+        "bottom": 1784
+       }
+      },
+      {
+       "text": "vanilla.",
+       "box": {
+        "left": 847,
+        "top": 1750,
+        "right": 937,
+        "bottom": 1784
+       }
+      }
+     ]
+    },
+    {
+     "text": "2. Spread over the cooled cake.",
+     "box": {
+      "left": 100,
+      "top": 1840,
+      "right": 455,
+      "bottom": 1874
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "2.",
+       "box": {
+        "left": 100,
+        "top": 1840,
+        "right": 122,
+        "bottom": 1874
+       }
+      },
+      {
+       "text": "Spread",
+       "box": {
+        "left": 133,
+        "top": 1840,
+        "right": 199,
+        "bottom": 1874
+       }
+      },
+      {
+       "text": "over",
+       "box": {
+        "left": 210,
+        "top": 1840,
+        "right": 255,
+        "bottom": 1874
+       }
+      },
+      {
+       "text": "the",
+       "box": {
+        "left": 266,
+        "top": 1840,
+        "right": 299,
+        "bottom": 1874
+       }
+      },
+      {
+       "text": "cooled",
+       "box": {
+        "left": 310,
+        "top": 1840,
+        "right": 377,
+        "bottom": 1874
+       }
+      },
+      {
+       "text": "cake.",
+       "box": {
+        "left": 388,
+        "top": 1840,
+        "right": 443,
+        "bottom": 1874
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

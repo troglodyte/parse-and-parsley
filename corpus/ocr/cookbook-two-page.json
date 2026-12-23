@@ -1,0 +1,805 @@
+{
+ "pages": [
+  {
+   "width": 1200,
+   "height": 1700,
+   "lines": [
+    {
+     "text": "Baked Lemon Orzo Pot",
+     "box": {
+      "left": 120,
+      "top": 120,
+      "right": 720,
+      "bottom": 176
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Baked",
+       "box": {
+        "left": 120,
+        "top": 120,
+        "right": 270,
+        "bottom": 176
+       }
+      },
+      {
+       "text": "Lemon",
+       "box": {
+        "left": 300,
+        "top": 120,
+        "right": 450,
+        "bottom": 176
+       }
+      },
+      {
+       "text": "Orzo",
+       "box": {
+        "left": 480,
+        "top": 120,
+        "right": 600,
+        "bottom": 176
+       }
+      },
+      {
+       "text": "Pot",
+       "box": {
+        "left": 630,
+        "top": 120,
+        "right": 720,
+        "bottom": 176
+       }
+      }
+     ]
+    },
+    {
+     "text": "Serves 4",
+     "box": {
+      "left": 120,
+      "top": 200,
+      "right": 272,
+      "bottom": 234
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Serves",
+       "box": {
+        "left": 120,
+        "top": 200,
+        "right": 234,
+        "bottom": 234
+       }
+      },
+      {
+       "text": "4",
+       "box": {
+        "left": 253,
+        "top": 200,
+        "right": 272,
+        "bottom": 234
+       }
+      }
+     ]
+    },
+    {
+     "text": "Ingredients",
+     "box": {
+      "left": 120,
+      "top": 280,
+      "right": 329,
+      "bottom": 314
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Ingredients",
+       "box": {
+        "left": 120,
+        "top": 280,
+        "right": 329,
+        "bottom": 314
+       }
+      }
+     ]
+    },
+    {
+     "text": "2 cups fish stock",
+     "box": {
+      "left": 120,
+      "top": 340,
+      "right": 443,
+      "bottom": 374
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "2",
+       "box": {
+        "left": 120,
+        "top": 340,
+        "right": 139,
+        "bottom": 374
+       }
+      },
+      {
+       "text": "cups",
+       "box": {
+        "left": 158,
+        "top": 340,
+        "right": 234,
+        "bottom": 374
+       }
+      },
+      {
+       "text": "fish",
+       "box": {
+        "left": 253,
+        "top": 340,
+        "right": 329,
+        "bottom": 374
+       }
+      },
+      {
+       "text": "stock",
+       "box": {
+        "left": 348,
+        "top": 340,
+        "right": 443,
+        "bottom": 374
+       }
+      }
+     ]
+    },
+    {
+     "text": "3 ounces feta cheese, crumbled",
+     "box": {
+      "left": 120,
+      "top": 386,
+      "right": 690,
+      "bottom": 420
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "3",
+       "box": {
+        "left": 120,
+        "top": 386,
+        "right": 139,
+        "bottom": 420
+       }
+      },
+      {
+       "text": "ounces",
+       "box": {
+        "left": 158,
+        "top": 386,
+        "right": 272,
+        "bottom": 420
+       }
+      },
+      {
+       "text": "feta",
+       "box": {
+        "left": 291,
+        "top": 386,
+        "right": 367,
+        "bottom": 420
+       }
+      },
+      {
+       "text": "cheese,",
+       "box": {
+        "left": 386,
+        "top": 386,
+        "right": 519,
+        "bottom": 420
+       }
+      },
+      {
+       "text": "crumbled",
+       "box": {
+        "left": 538,
+        "top": 386,
+        "right": 690,
+        "bottom": 420
+       }
+      }
+     ]
+    },
+    {
+     "text": "1/4 cup lemon juice",
+     "box": {
+      "left": 120,
+      "top": 432,
+      "right": 481,
+      "bottom": 466
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1/4",
+       "box": {
+        "left": 120,
+        "top": 432,
+        "right": 177,
+        "bottom": 466
+       }
+      },
+      {
+       "text": "cup",
+       "box": {
+        "left": 196,
+        "top": 432,
+        "right": 253,
+        "bottom": 466
+       }
+      },
+      {
+       "text": "lemon",
+       "box": {
+        "left": 272,
+        "top": 432,
+        "right": 367,
+        "bottom": 466
+       }
+      },
+      {
+       "text": "juice",
+       "box": {
+        "left": 386,
+        "top": 432,
+        "right": 481,
+        "bottom": 466
+       }
+      }
+     ]
+    },
+    {
+     "text": "1/2 teaspoon salt, divided",
+     "box": {
+      "left": 120,
+      "top": 478,
+      "right": 614,
+      "bottom": 512
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1/2",
+       "box": {
+        "left": 120,
+        "top": 478,
+        "right": 177,
+        "bottom": 512
+       }
+      },
+      {
+       "text": "teaspoon",
+       "box": {
+        "left": 196,
+        "top": 478,
+        "right": 348,
+        "bottom": 512
+       }
+      },
+      {
+       "text": "salt,",
+       "box": {
+        "left": 367,
+        "top": 478,
+        "right": 462,
+        "bottom": 512
+       }
+      },
+      {
+       "text": "divided",
+       "box": {
+        "left": 481,
+        "top": 478,
+        "right": 614,
+        "bottom": 512
+       }
+      }
+     ]
+    },
+    {
+     "text": "6 ounces spinach, torn into strips",
+     "box": {
+      "left": 120,
+      "top": 524,
+      "right": 766,
+      "bottom": 558
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "6",
+       "box": {
+        "left": 120,
+        "top": 524,
+        "right": 139,
+        "bottom": 558
+       }
+      },
+      {
+       "text": "ounces",
+       "box": {
+        "left": 158,
+        "top": 524,
+        "right": 272,
+        "bottom": 558
+       }
+      },
+      {
+       "text": "spinach,",
+       "box": {
+        "left": 291,
+        "top": 524,
+        "right": 443,
+        "bottom": 558
+       }
+      },
+      {
+       "text": "torn",
+       "box": {
+        "left": 462,
+        "top": 524,
+        "right": 538,
+        "bottom": 558
+       }
+      },
+      {
+       "text": "into",
+       "box": {
+        "left": 557,
+        "top": 524,
+        "right": 633,
+        "bottom": 558
+       }
+      },
+      {
+       "text": "strips",
+       "box": {
+        "left": 652,
+        "top": 524,
+        "right": 766,
+        "bottom": 558
+       }
+      }
+     ]
+    },
+    {
+     "text": "3 tablespoons olive oil",
+     "box": {
+      "left": 120,
+      "top": 570,
+      "right": 557,
+      "bottom": 604
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "3",
+       "box": {
+        "left": 120,
+        "top": 570,
+        "right": 139,
+        "bottom": 604
+       }
+      },
+      {
+       "text": "tablespoons",
+       "box": {
+        "left": 158,
+        "top": 570,
+        "right": 367,
+        "bottom": 604
+       }
+      },
+      {
+       "text": "olive",
+       "box": {
+        "left": 386,
+        "top": 570,
+        "right": 481,
+        "bottom": 604
+       }
+      },
+      {
+       "text": "oil",
+       "box": {
+        "left": 500,
+        "top": 570,
+        "right": 557,
+        "bottom": 604
+       }
+      }
+     ]
+    },
+    {
+     "text": "Method",
+     "box": {
+      "left": 120,
+      "top": 646,
+      "right": 234,
+      "bottom": 680
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Method",
+       "box": {
+        "left": 120,
+        "top": 646,
+        "right": 234,
+        "bottom": 680
+       }
+      }
+     ]
+    },
+    {
+     "text": "1. Stir stock, feta, and lemon juice together.",
+     "box": {
+      "left": 120,
+      "top": 706,
+      "right": 994,
+      "bottom": 740
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1.",
+       "box": {
+        "left": 120,
+        "top": 706,
+        "right": 158,
+        "bottom": 740
+       }
+      },
+      {
+       "text": "Stir",
+       "box": {
+        "left": 177,
+        "top": 706,
+        "right": 253,
+        "bottom": 740
+       }
+      },
+      {
+       "text": "stock,",
+       "box": {
+        "left": 272,
+        "top": 706,
+        "right": 386,
+        "bottom": 740
+       }
+      },
+      {
+       "text": "feta,",
+       "box": {
+        "left": 405,
+        "top": 706,
+        "right": 500,
+        "bottom": 740
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 519,
+        "top": 706,
+        "right": 576,
+        "bottom": 740
+       }
+      },
+      {
+       "text": "lemon",
+       "box": {
+        "left": 595,
+        "top": 706,
+        "right": 690,
+        "bottom": 740
+       }
+      },
+      {
+       "text": "juice",
+       "box": {
+        "left": 709,
+        "top": 706,
+        "right": 804,
+        "bottom": 740
+       }
+      },
+      {
+       "text": "together.",
+       "box": {
+        "left": 823,
+        "top": 706,
+        "right": 994,
+        "bottom": 740
+       }
+      }
+     ]
+    },
+    {
+     "text": "2. Soften spinach in the oil until dark.",
+     "box": {
+      "left": 120,
+      "top": 752,
+      "right": 880,
+      "bottom": 786
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "2.",
+       "box": {
+        "left": 120,
+        "top": 752,
+        "right": 158,
+        "bottom": 786
+       }
+      },
+      {
+       "text": "Soften",
+       "box": {
+        "left": 177,
+        "top": 752,
+        "right": 291,
+        "bottom": 786
+       }
+      },
+      {
+       "text": "spinach",
+       "box": {
+        "left": 310,
+        "top": 752,
+        "right": 443,
+        "bottom": 786
+       }
+      },
+      {
+       "text": "in",
+       "box": {
+        "left": 462,
+        "top": 752,
+        "right": 500,
+        "bottom": 786
+       }
+      },
+      {
+       "text": "the",
+       "box": {
+        "left": 519,
+        "top": 752,
+        "right": 576,
+        "bottom": 786
+       }
+      },
+      {
+       "text": "oil",
+       "box": {
+        "left": 595,
+        "top": 752,
+        "right": 652,
+        "bottom": 786
+       }
+      },
+      {
+       "text": "until",
+       "box": {
+        "left": 671,
+        "top": 752,
+        "right": 766,
+        "bottom": 786
+       }
+      },
+      {
+       "text": "dark.",
+       "box": {
+        "left": 785,
+        "top": 752,
+        "right": 880,
+        "bottom": 786
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "width": 1200,
+   "height": 1700,
+   "lines": [
+    {
+     "text": "3. Add orzo and stir until it is glossy.",
+     "box": {
+      "left": 120,
+      "top": 120,
+      "right": 880,
+      "bottom": 154
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "3.",
+       "box": {
+        "left": 120,
+        "top": 120,
+        "right": 158,
+        "bottom": 154
+       }
+      },
+      {
+       "text": "Add",
+       "box": {
+        "left": 177,
+        "top": 120,
+        "right": 234,
+        "bottom": 154
+       }
+      },
+      {
+       "text": "orzo",
+       "box": {
+        "left": 253,
+        "top": 120,
+        "right": 329,
+        "bottom": 154
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 348,
+        "top": 120,
+        "right": 405,
+        "bottom": 154
+       }
+      },
+      {
+       "text": "stir",
+       "box": {
+        "left": 424,
+        "top": 120,
+        "right": 500,
+        "bottom": 154
+       }
+      },
+      {
+       "text": "until",
+       "box": {
+        "left": 519,
+        "top": 120,
+        "right": 614,
+        "bottom": 154
+       }
+      },
+      {
+       "text": "it",
+       "box": {
+        "left": 633,
+        "top": 120,
+        "right": 671,
+        "bottom": 154
+       }
+      },
+      {
+       "text": "is",
+       "box": {
+        "left": 690,
+        "top": 120,
+        "right": 728,
+        "bottom": 154
+       }
+      },
+      {
+       "text": "glossy.",
+       "box": {
+        "left": 747,
+        "top": 120,
+        "right": 880,
+        "bottom": 154
+       }
+      }
+     ]
+    },
+    {
+     "text": "4. Pour in the stock mixture and bake. Serve.",
+     "box": {
+      "left": 120,
+      "top": 166,
+      "right": 975,
+      "bottom": 200
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "4.",
+       "box": {
+        "left": 120,
+        "top": 166,
+        "right": 158,
+        "bottom": 200
+       }
+      },
+      {
+       "text": "Pour",
+       "box": {
+        "left": 177,
+        "top": 166,
+        "right": 253,
+        "bottom": 200
+       }
+      },
+      {
+       "text": "in",
+       "box": {
+        "left": 272,
+        "top": 166,
+        "right": 310,
+        "bottom": 200
+       }
+      },
+      {
+       "text": "the",
+       "box": {
+        "left": 329,
+        "top": 166,
+        "right": 386,
+        "bottom": 200
+       }
+      },
+      {
+       "text": "stock",
+       "box": {
+        "left": 405,
+        "top": 166,
+        "right": 500,
+        "bottom": 200
+       }
+      },
+      {
+       "text": "mixture",
+       "box": {
+        "left": 519,
+        "top": 166,
+        "right": 652,
+        "bottom": 200
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 671,
+        "top": 166,
+        "right": 728,
+        "bottom": 200
+       }
+      },
+      {
+       "text": "bake.",
+       "box": {
+        "left": 747,
+        "top": 166,
+        "right": 842,
+        "bottom": 200
+       }
+      },
+      {
+       "text": "Serve.",
+       "box": {
+        "left": 861,
+        "top": 166,
+        "right": 975,
+        "bottom": 200
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

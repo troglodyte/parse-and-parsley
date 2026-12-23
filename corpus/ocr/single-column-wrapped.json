@@ -1,0 +1,1396 @@
+{
+ "pages": [
+  {
+   "width": 1600,
+   "height": 2400,
+   "lines": [
+    {
+     "text": "Skillet Chicken with Lemon and Capers",
+     "box": {
+      "left": 100,
+      "top": 100,
+      "right": 524,
+      "bottom": 134
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Skillet",
+       "box": {
+        "left": 100,
+        "top": 100,
+        "right": 178,
+        "bottom": 134
+       }
+      },
+      {
+       "text": "Chicken",
+       "box": {
+        "left": 189,
+        "top": 100,
+        "right": 267,
+        "bottom": 134
+       }
+      },
+      {
+       "text": "with",
+       "box": {
+        "left": 278,
+        "top": 100,
+        "right": 323,
+        "bottom": 134
+       }
+      },
+      {
+       "text": "Lemon",
+       "box": {
+        "left": 334,
+        "top": 100,
+        "right": 390,
+        "bottom": 134
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 401,
+        "top": 100,
+        "right": 434,
+        "bottom": 134
+       }
+      },
+      {
+       "text": "Capers",
+       "box": {
+        "left": 445,
+        "top": 100,
+        "right": 512,
+        "bottom": 134
+       }
+      }
+     ]
+    },
+    {
+     "text": "Serves 4",
+     "box": {
+      "left": 100,
+      "top": 190,
+      "right": 191,
+      "bottom": 224
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Serves",
+       "box": {
+        "left": 100,
+        "top": 190,
+        "right": 160,
+        "bottom": 224
+       }
+      },
+      {
+       "text": "4",
+       "box": {
+        "left": 170,
+        "top": 190,
+        "right": 180,
+        "bottom": 224
+       }
+      }
+     ]
+    },
+    {
+     "text": "Ingredients",
+     "box": {
+      "left": 100,
+      "top": 280,
+      "right": 226,
+      "bottom": 314
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Ingredients",
+       "box": {
+        "left": 100,
+        "top": 280,
+        "right": 215,
+        "bottom": 314
+       }
+      }
+     ]
+    },
+    {
+     "text": "4 bone-in, skin-on chicken thighs, about 2 pounds total, trimmed of excess fat and any",
+     "box": {
+      "left": 100,
+      "top": 350,
+      "right": 1087,
+      "bottom": 384
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "4",
+       "box": {
+        "left": 100,
+        "top": 350,
+        "right": 111,
+        "bottom": 384
+       }
+      },
+      {
+       "text": "bone-in,",
+       "box": {
+        "left": 122,
+        "top": 350,
+        "right": 213,
+        "bottom": 384
+       }
+      },
+      {
+       "text": "skin-on",
+       "box": {
+        "left": 224,
+        "top": 350,
+        "right": 304,
+        "bottom": 384
+       }
+      },
+      {
+       "text": "chicken",
+       "box": {
+        "left": 315,
+        "top": 350,
+        "right": 394,
+        "bottom": 384
+       }
+      },
+      {
+       "text": "thighs,",
+       "box": {
+        "left": 406,
+        "top": 350,
+        "right": 485,
+        "bottom": 384
+       }
+      },
+      {
+       "text": "about",
+       "box": {
+        "left": 497,
+        "top": 350,
+        "right": 553,
+        "bottom": 384
+       }
+      },
+      {
+       "text": "2",
+       "box": {
+        "left": 565,
+        "top": 350,
+        "right": 576,
+        "bottom": 384
+       }
+      },
+      {
+       "text": "pounds",
+       "box": {
+        "left": 587,
+        "top": 350,
+        "right": 655,
+        "bottom": 384
+       }
+      },
+      {
+       "text": "total,",
+       "box": {
+        "left": 667,
+        "top": 350,
+        "right": 735,
+        "bottom": 384
+       }
+      },
+      {
+       "text": "trimmed",
+       "box": {
+        "left": 746,
+        "top": 350,
+        "right": 826,
+        "bottom": 384
+       }
+      },
+      {
+       "text": "of",
+       "box": {
+        "left": 837,
+        "top": 350,
+        "right": 860,
+        "bottom": 384
+       }
+      },
+      {
+       "text": "excess",
+       "box": {
+        "left": 871,
+        "top": 350,
+        "right": 939,
+        "bottom": 384
+       }
+      },
+      {
+       "text": "fat",
+       "box": {
+        "left": 950,
+        "top": 350,
+        "right": 984,
+        "bottom": 384
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 996,
+        "top": 350,
+        "right": 1030,
+        "bottom": 384
+       }
+      },
+      {
+       "text": "any",
+       "box": {
+        "left": 1041,
+        "top": 350,
+        "right": 1075,
+        "bottom": 384
+       }
+      }
+     ]
+    },
+    {
+     "text": "loose skin",
+     "box": {
+      "left": 100,
+      "top": 390,
+      "right": 214,
+      "bottom": 424
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "loose",
+       "box": {
+        "left": 100,
+        "top": 390,
+        "right": 151,
+        "bottom": 424
+       }
+      },
+      {
+       "text": "skin",
+       "box": {
+        "left": 162,
+        "top": 390,
+        "right": 203,
+        "bottom": 424
+       }
+      }
+     ]
+    },
+    {
+     "text": "2 tablespoons olive oil",
+     "box": {
+      "left": 100,
+      "top": 480,
+      "right": 364,
+      "bottom": 514
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "2",
+       "box": {
+        "left": 100,
+        "top": 480,
+        "right": 111,
+        "bottom": 514
+       }
+      },
+      {
+       "text": "tablespoons",
+       "box": {
+        "left": 122,
+        "top": 480,
+        "right": 243,
+        "bottom": 514
+       }
+      },
+      {
+       "text": "olive",
+       "box": {
+        "left": 254,
+        "top": 480,
+        "right": 309,
+        "bottom": 514
+       }
+      },
+      {
+       "text": "oil",
+       "box": {
+        "left": 320,
+        "top": 480,
+        "right": 353,
+        "bottom": 514
+       }
+      }
+     ]
+    },
+    {
+     "text": "1 lemon, sliced thin",
+     "box": {
+      "left": 100,
+      "top": 570,
+      "right": 329,
+      "bottom": 604
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1",
+       "box": {
+        "left": 100,
+        "top": 570,
+        "right": 110,
+        "bottom": 604
+       }
+      },
+      {
+       "text": "lemon,",
+       "box": {
+        "left": 121,
+        "top": 570,
+        "right": 187,
+        "bottom": 604
+       }
+      },
+      {
+       "text": "sliced",
+       "box": {
+        "left": 198,
+        "top": 570,
+        "right": 263,
+        "bottom": 604
+       }
+      },
+      {
+       "text": "thin",
+       "box": {
+        "left": 274,
+        "top": 570,
+        "right": 318,
+        "bottom": 604
+       }
+      }
+     ]
+    },
+    {
+     "text": "2 tablespoons capers, rinsed",
+     "box": {
+      "left": 100,
+      "top": 660,
+      "right": 421,
+      "bottom": 694
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "2",
+       "box": {
+        "left": 100,
+        "top": 660,
+        "right": 111,
+        "bottom": 694
+       }
+      },
+      {
+       "text": "tablespoons",
+       "box": {
+        "left": 122,
+        "top": 660,
+        "right": 243,
+        "bottom": 694
+       }
+      },
+      {
+       "text": "capers,",
+       "box": {
+        "left": 254,
+        "top": 660,
+        "right": 332,
+        "bottom": 694
+       }
+      },
+      {
+       "text": "rinsed",
+       "box": {
+        "left": 343,
+        "top": 660,
+        "right": 409,
+        "bottom": 694
+       }
+      }
+     ]
+    },
+    {
+     "text": "1 (14-ounce) can diced tomatoes, drained and chopped coarse, with their juices set aside",
+     "box": {
+      "left": 100,
+      "top": 750,
+      "right": 1110,
+      "bottom": 784
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1",
+       "box": {
+        "left": 100,
+        "top": 750,
+        "right": 111,
+        "bottom": 784
+       }
+      },
+      {
+       "text": "(14-ounce)",
+       "box": {
+        "left": 122,
+        "top": 750,
+        "right": 236,
+        "bottom": 784
+       }
+      },
+      {
+       "text": "can",
+       "box": {
+        "left": 247,
+        "top": 750,
+        "right": 281,
+        "bottom": 784
+       }
+      },
+      {
+       "text": "diced",
+       "box": {
+        "left": 292,
+        "top": 750,
+        "right": 349,
+        "bottom": 784
+       }
+      },
+      {
+       "text": "tomatoes,",
+       "box": {
+        "left": 361,
+        "top": 750,
+        "right": 463,
+        "bottom": 784
+       }
+      },
+      {
+       "text": "drained",
+       "box": {
+        "left": 474,
+        "top": 750,
+        "right": 553,
+        "bottom": 784
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 565,
+        "top": 750,
+        "right": 599,
+        "bottom": 784
+       }
+      },
+      {
+       "text": "chopped",
+       "box": {
+        "left": 610,
+        "top": 750,
+        "right": 690,
+        "bottom": 784
+       }
+      },
+      {
+       "text": "coarse,",
+       "box": {
+        "left": 701,
+        "top": 750,
+        "right": 780,
+        "bottom": 784
+       }
+      },
+      {
+       "text": "with",
+       "box": {
+        "left": 792,
+        "top": 750,
+        "right": 837,
+        "bottom": 784
+       }
+      },
+      {
+       "text": "their",
+       "box": {
+        "left": 848,
+        "top": 750,
+        "right": 905,
+        "bottom": 784
+       }
+      },
+      {
+       "text": "juices",
+       "box": {
+        "left": 917,
+        "top": 750,
+        "right": 985,
+        "bottom": 784
+       }
+      },
+      {
+       "text": "set",
+       "box": {
+        "left": 996,
+        "top": 750,
+        "right": 1030,
+        "bottom": 784
+       }
+      },
+      {
+       "text": "aside",
+       "box": {
+        "left": 1041,
+        "top": 750,
+        "right": 1098,
+        "bottom": 784
+       }
+      }
+     ]
+    },
+    {
+     "text": "for later",
+     "box": {
+      "left": 100,
+      "top": 790,
+      "right": 203,
+      "bottom": 824
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "for",
+       "box": {
+        "left": 100,
+        "top": 790,
+        "right": 130,
+        "bottom": 824
+       }
+      },
+      {
+       "text": "later",
+       "box": {
+        "left": 141,
+        "top": 790,
+        "right": 192,
+        "bottom": 824
+       }
+      }
+     ]
+    },
+    {
+     "text": "Instructions",
+     "box": {
+      "left": 100,
+      "top": 880,
+      "right": 237,
+      "bottom": 914
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Instructions",
+       "box": {
+        "left": 100,
+        "top": 880,
+        "right": 226,
+        "bottom": 914
+       }
+      }
+     ]
+    },
+    {
+     "text": "1. Pat the chicken dry with paper towels and season generously with salt and pepper on both",
+     "box": {
+      "left": 100,
+      "top": 950,
+      "right": 1144,
+      "bottom": 984
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1.",
+       "box": {
+        "left": 100,
+        "top": 950,
+        "right": 122,
+        "bottom": 984
+       }
+      },
+      {
+       "text": "Pat",
+       "box": {
+        "left": 134,
+        "top": 950,
+        "right": 168,
+        "bottom": 984
+       }
+      },
+      {
+       "text": "the",
+       "box": {
+        "left": 179,
+        "top": 950,
+        "right": 213,
+        "bottom": 984
+       }
+      },
+      {
+       "text": "chicken",
+       "box": {
+        "left": 224,
+        "top": 950,
+        "right": 304,
+        "bottom": 984
+       }
+      },
+      {
+       "text": "dry",
+       "box": {
+        "left": 315,
+        "top": 950,
+        "right": 349,
+        "bottom": 984
+       }
+      },
+      {
+       "text": "with",
+       "box": {
+        "left": 361,
+        "top": 950,
+        "right": 406,
+        "bottom": 984
+       }
+      },
+      {
+       "text": "paper",
+       "box": {
+        "left": 417,
+        "top": 950,
+        "right": 474,
+        "bottom": 984
+       }
+      },
+      {
+       "text": "towels",
+       "box": {
+        "left": 485,
+        "top": 950,
+        "right": 553,
+        "bottom": 984
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 565,
+        "top": 950,
+        "right": 599,
+        "bottom": 984
+       }
+      },
+      {
+       "text": "season",
+       "box": {
+        "left": 610,
+        "top": 950,
+        "right": 678,
+        "bottom": 984
+       }
+      },
+      {
+       "text": "generously",
+       "box": {
+        "left": 690,
+        "top": 950,
+        "right": 803,
+        "bottom": 984
+       }
+      },
+      {
+       "text": "with",
+       "box": {
+        "left": 814,
+        "top": 950,
+        "right": 860,
+        "bottom": 984
+       }
+      },
+      {
+       "text": "salt",
+       "box": {
+        "left": 871,
+        "top": 950,
+        "right": 917,
+        "bottom": 984
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 928,
+        "top": 950,
+        "right": 962,
+        "bottom": 984
+       }
+      },
+      {
+       "text": "pepper",
+       "box": {
+        "left": 973,
+        "top": 950,
+        "right": 1041,
+        "bottom": 984
+       }
+      },
+      {
+       "text": "on",
+       "box": {
+        "left": 1053,
+        "top": 950,
+        "right": 1075,
+        "bottom": 984
+       }
+      },
+      {
+       "text": "both",
+       "box": {
+        "left": 1087,
+        "top": 950,
+        "right": 1132,
+        "bottom": 984
+       }
+      }
+     ]
+    },
+    {
+     "text": "sides. Heat the oil in a large skillet over medium-high heat until it just begins to",
+     "box": {
+      "left": 100,
+      "top": 990,
+      "right": 1064,
+      "bottom": 1024
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "sides.",
+       "box": {
+        "left": 100,
+        "top": 990,
+        "right": 168,
+        "bottom": 1024
+       }
+      },
+      {
+       "text": "Heat",
+       "box": {
+        "left": 179,
+        "top": 990,
+        "right": 224,
+        "bottom": 1024
+       }
+      },
+      {
+       "text": "the",
+       "box": {
+        "left": 236,
+        "top": 990,
+        "right": 270,
+        "bottom": 1024
+       }
+      },
+      {
+       "text": "oil",
+       "box": {
+        "left": 281,
+        "top": 990,
+        "right": 315,
+        "bottom": 1024
+       }
+      },
+      {
+       "text": "in",
+       "box": {
+        "left": 326,
+        "top": 990,
+        "right": 349,
+        "bottom": 1024
+       }
+      },
+      {
+       "text": "a",
+       "box": {
+        "left": 360,
+        "top": 990,
+        "right": 372,
+        "bottom": 1024
+       }
+      },
+      {
+       "text": "large",
+       "box": {
+        "left": 383,
+        "top": 990,
+        "right": 440,
+        "bottom": 1024
+       }
+      },
+      {
+       "text": "skillet",
+       "box": {
+        "left": 451,
+        "top": 990,
+        "right": 530,
+        "bottom": 1024
+       }
+      },
+      {
+       "text": "over",
+       "box": {
+        "left": 542,
+        "top": 990,
+        "right": 587,
+        "bottom": 1024
+       }
+      },
+      {
+       "text": "medium-high",
+       "box": {
+        "left": 599,
+        "top": 990,
+        "right": 723,
+        "bottom": 1024
+       }
+      },
+      {
+       "text": "heat",
+       "box": {
+        "left": 735,
+        "top": 990,
+        "right": 780,
+        "bottom": 1024
+       }
+      },
+      {
+       "text": "until",
+       "box": {
+        "left": 791,
+        "top": 990,
+        "right": 848,
+        "bottom": 1024
+       }
+      },
+      {
+       "text": "it",
+       "box": {
+        "left": 859,
+        "top": 990,
+        "right": 882,
+        "bottom": 1024
+       }
+      },
+      {
+       "text": "just",
+       "box": {
+        "left": 893,
+        "top": 990,
+        "right": 939,
+        "bottom": 1024
+       }
+      },
+      {
+       "text": "begins",
+       "box": {
+        "left": 950,
+        "top": 990,
+        "right": 1018,
+        "bottom": 1024
+       }
+      },
+      {
+       "text": "to",
+       "box": {
+        "left": 1029,
+        "top": 990,
+        "right": 1052,
+        "bottom": 1024
+       }
+      }
+     ]
+    },
+    {
+     "text": "smoke.",
+     "box": {
+      "left": 100,
+      "top": 1030,
+      "right": 168,
+      "bottom": 1064
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "smoke.",
+       "box": {
+        "left": 100,
+        "top": 1030,
+        "right": 158,
+        "bottom": 1064
+       }
+      }
+     ]
+    },
+    {
+     "text": "2. Cook the chicken skin side down until deeply browned, about 8 minutes, then flip and cook for",
+     "box": {
+      "left": 100,
+      "top": 1120,
+      "right": 1202,
+      "bottom": 1154
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "2.",
+       "box": {
+        "left": 100,
+        "top": 1120,
+        "right": 122,
+        "bottom": 1154
+       }
+      },
+      {
+       "text": "Cook",
+       "box": {
+        "left": 134,
+        "top": 1120,
+        "right": 179,
+        "bottom": 1154
+       }
+      },
+      {
+       "text": "the",
+       "box": {
+        "left": 190,
+        "top": 1120,
+        "right": 224,
+        "bottom": 1154
+       }
+      },
+      {
+       "text": "chicken",
+       "box": {
+        "left": 236,
+        "top": 1120,
+        "right": 315,
+        "bottom": 1154
+       }
+      },
+      {
+       "text": "skin",
+       "box": {
+        "left": 327,
+        "top": 1120,
+        "right": 372,
+        "bottom": 1154
+       }
+      },
+      {
+       "text": "side",
+       "box": {
+        "left": 384,
+        "top": 1120,
+        "right": 429,
+        "bottom": 1154
+       }
+      },
+      {
+       "text": "down",
+       "box": {
+        "left": 440,
+        "top": 1120,
+        "right": 486,
+        "bottom": 1154
+       }
+      },
+      {
+       "text": "until",
+       "box": {
+        "left": 497,
+        "top": 1120,
+        "right": 554,
+        "bottom": 1154
+       }
+      },
+      {
+       "text": "deeply",
+       "box": {
+        "left": 565,
+        "top": 1120,
+        "right": 633,
+        "bottom": 1154
+       }
+      },
+      {
+       "text": "browned,",
+       "box": {
+        "left": 645,
+        "top": 1120,
+        "right": 736,
+        "bottom": 1154
+       }
+      },
+      {
+       "text": "about",
+       "box": {
+        "left": 747,
+        "top": 1120,
+        "right": 804,
+        "bottom": 1154
+       }
+      },
+      {
+       "text": "8",
+       "box": {
+        "left": 815,
+        "top": 1120,
+        "right": 827,
+        "bottom": 1154
+       }
+      },
+      {
+       "text": "minutes,",
+       "box": {
+        "left": 838,
+        "top": 1120,
+        "right": 929,
+        "bottom": 1154
+       }
+      },
+      {
+       "text": "then",
+       "box": {
+        "left": 940,
+        "top": 1120,
+        "right": 986,
+        "bottom": 1154
+       }
+      },
+      {
+       "text": "flip",
+       "box": {
+        "left": 997,
+        "top": 1120,
+        "right": 1042,
+        "bottom": 1154
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 1054,
+        "top": 1120,
+        "right": 1088,
+        "bottom": 1154
+       }
+      },
+      {
+       "text": "cook",
+       "box": {
+        "left": 1099,
+        "top": 1120,
+        "right": 1145,
+        "bottom": 1154
+       }
+      },
+      {
+       "text": "for",
+       "box": {
+        "left": 1156,
+        "top": 1120,
+        "right": 1190,
+        "bottom": 1154
+       }
+      }
+     ]
+    },
+    {
+     "text": "5 minutes more.",
+     "box": {
+      "left": 100,
+      "top": 1160,
+      "right": 272,
+      "bottom": 1194
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "5",
+       "box": {
+        "left": 100,
+        "top": 1160,
+        "right": 110,
+        "bottom": 1194
+       }
+      },
+      {
+       "text": "minutes",
+       "box": {
+        "left": 121,
+        "top": 1160,
+        "right": 196,
+        "bottom": 1194
+       }
+      },
+      {
+       "text": "more.",
+       "box": {
+        "left": 207,
+        "top": 1160,
+        "right": 261,
+        "bottom": 1194
+       }
+      }
+     ]
+    },
+    {
+     "text": "3. Add the lemon, capers and tomatoes and simmer until the sauce thickens and the chicken is",
+     "box": {
+      "left": 100,
+      "top": 1250,
+      "right": 1156,
+      "bottom": 1284
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "3.",
+       "box": {
+        "left": 100,
+        "top": 1250,
+        "right": 122,
+        "bottom": 1284
+       }
+      },
+      {
+       "text": "Add",
+       "box": {
+        "left": 134,
+        "top": 1250,
+        "right": 168,
+        "bottom": 1284
+       }
+      },
+      {
+       "text": "the",
+       "box": {
+        "left": 179,
+        "top": 1250,
+        "right": 213,
+        "bottom": 1284
+       }
+      },
+      {
+       "text": "lemon,",
+       "box": {
+        "left": 224,
+        "top": 1250,
+        "right": 293,
+        "bottom": 1284
+       }
+      },
+      {
+       "text": "capers",
+       "box": {
+        "left": 304,
+        "top": 1250,
+        "right": 372,
+        "bottom": 1284
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 383,
+        "top": 1250,
+        "right": 417,
+        "bottom": 1284
+       }
+      },
+      {
+       "text": "tomatoes",
+       "box": {
+        "left": 429,
+        "top": 1250,
+        "right": 520,
+        "bottom": 1284
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 531,
+        "top": 1250,
+        "right": 565,
+        "bottom": 1284
+       }
+      },
+      {
+       "text": "simmer",
+       "box": {
+        "left": 576,
+        "top": 1250,
+        "right": 645,
+        "bottom": 1284
+       }
+      },
+      {
+       "text": "until",
+       "box": {
+        "left": 656,
+        "top": 1250,
+        "right": 713,
+        "bottom": 1284
+       }
+      },
+      {
+       "text": "the",
+       "box": {
+        "left": 724,
+        "top": 1250,
+        "right": 758,
+        "bottom": 1284
+       }
+      },
+      {
+       "text": "sauce",
+       "box": {
+        "left": 769,
+        "top": 1250,
+        "right": 826,
+        "bottom": 1284
+       }
+      },
+      {
+       "text": "thickens",
+       "box": {
+        "left": 838,
+        "top": 1250,
+        "right": 928,
+        "bottom": 1284
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 940,
+        "top": 1250,
+        "right": 974,
+        "bottom": 1284
+       }
+      },
+      {
+       "text": "the",
+       "box": {
+        "left": 985,
+        "top": 1250,
+        "right": 1019,
+        "bottom": 1284
+       }
+      },
+      {
+       "text": "chicken",
+       "box": {
+        "left": 1031,
+        "top": 1250,
+        "right": 1110,
+        "bottom": 1284
+       }
+      },
+      {
+       "text": "is",
+       "box": {
+        "left": 1121,
+        "top": 1250,
+        "right": 1144,
+        "bottom": 1284
+       }
+      }
+     ]
+    },
+    {
+     "text": "cooked through. Serve.",
+     "box": {
+      "left": 100,
+      "top": 1290,
+      "right": 352,
+      "bottom": 1324
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "cooked",
+       "box": {
+        "left": 100,
+        "top": 1290,
+        "right": 165,
+        "bottom": 1324
+       }
+      },
+      {
+       "text": "through.",
+       "box": {
+        "left": 176,
+        "top": 1290,
+        "right": 264,
+        "bottom": 1324
+       }
+      },
+      {
+       "text": "Serve.",
+       "box": {
+        "left": 275,
+        "top": 1290,
+        "right": 341,
+        "bottom": 1324
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+    "title": "Onion and Cheese Tart",
+    "yield": "one 9-inch tart",
+    "totalTime": null,
+    "description": null,
+    "ingredientGroups": [
+        {
+            "name": "For the pastry",
+            "items": [
+                {
+                    "raw": "1 1/2 cups all-purpose flour",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1/2 teaspoon fine salt",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1 stick (4 ounces) cold butter, cubed",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "5 tablespoons ice cold *water",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                }
+            ]
+        },
+        {
+            "name": null,
+            "items": [
+                {
+                    "raw": "3 pounds yellow onions, sliced thin",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "2 tablespoons unsalted butter",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "3 large eggs",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1 cup (240 ml) heavy cream",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "5 ounces Gruyère cheese, grated",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "1/8 teaspoon ground nutmeg",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                },
+                {
+                    "raw": "Salt and pepper to taste",
+                    "quantity": null,
+                    "unit": null,
+                    "name": null,
+                    "preparation": null
+                }
+            ]
+        }
+    ],
+    "steps": [
+        "Rub the butter into the flour and salt, then stir in the water. Chill for an hour.",
+        "Cook the onions slowly in the butter until golden, about 45 minutes, and let them cool.",
+        "Line a tart pan with the pastry. Fill it with the onions and cheese, pour over the eggs beaten with the cream and nutmeg, and bake at 375 F for 40 minutes."
+    ],
+    "notes": [
+        "*use a spoonful more if the pastry is dry",
+        "Taste the onions before filling the tart: they may need salt."
+    ],
+    "sourceUrl": null,
+    "heroImage": null,
+    "provenance": "TEXT_RULES"
+}

@@ -1,0 +1,646 @@
+{
+ "pages": [
+  {
+   "width": 1080,
+   "height": 1920,
+   "lines": [
+    {
+     "text": "Chickpea and Tomato Curry",
+     "box": {
+      "left": 60,
+      "top": 140,
+      "right": 710,
+      "bottom": 188
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Chickpea",
+       "box": {
+        "left": 60,
+        "top": 140,
+        "right": 268,
+        "bottom": 188
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 294,
+        "top": 140,
+        "right": 372,
+        "bottom": 188
+       }
+      },
+      {
+       "text": "Tomato",
+       "box": {
+        "left": 398,
+        "top": 140,
+        "right": 554,
+        "bottom": 188
+       }
+      },
+      {
+       "text": "Curry",
+       "box": {
+        "left": 580,
+        "top": 140,
+        "right": 710,
+        "bottom": 188
+       }
+      }
+     ]
+    },
+    {
+     "text": "Serves 4",
+     "box": {
+      "left": 60,
+      "top": 215,
+      "right": 196,
+      "bottom": 249
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Serves",
+       "box": {
+        "left": 60,
+        "top": 215,
+        "right": 162,
+        "bottom": 249
+       }
+      },
+      {
+       "text": "4",
+       "box": {
+        "left": 179,
+        "top": 215,
+        "right": 196,
+        "bottom": 249
+       }
+      }
+     ]
+    },
+    {
+     "text": "Ingredients",
+     "box": {
+      "left": 60,
+      "top": 300,
+      "right": 302,
+      "bottom": 334
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Ingredients",
+       "box": {
+        "left": 60,
+        "top": 300,
+        "right": 302,
+        "bottom": 334
+       }
+      }
+     ]
+    },
+    {
+     "text": "- 2 tablespoons sunflower oil",
+     "box": {
+      "left": 60,
+      "top": 360,
+      "right": 553,
+      "bottom": 394
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "-",
+       "box": {
+        "left": 60,
+        "top": 360,
+        "right": 77,
+        "bottom": 394
+       }
+      },
+      {
+       "text": "2",
+       "box": {
+        "left": 94,
+        "top": 360,
+        "right": 111,
+        "bottom": 394
+       }
+      },
+      {
+       "text": "tablespoons",
+       "box": {
+        "left": 128,
+        "top": 360,
+        "right": 315,
+        "bottom": 394
+       }
+      },
+      {
+       "text": "sunflower",
+       "box": {
+        "left": 332,
+        "top": 360,
+        "right": 485,
+        "bottom": 394
+       }
+      },
+      {
+       "text": "oil",
+       "box": {
+        "left": 502,
+        "top": 360,
+        "right": 553,
+        "bottom": 394
+       }
+      }
+     ]
+    },
+    {
+     "text": "- 1 pound ripe tomatoes",
+     "box": {
+      "left": 60,
+      "top": 412,
+      "right": 451,
+      "bottom": 446
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "-",
+       "box": {
+        "left": 60,
+        "top": 412,
+        "right": 77,
+        "bottom": 446
+       }
+      },
+      {
+       "text": "1",
+       "box": {
+        "left": 94,
+        "top": 412,
+        "right": 111,
+        "bottom": 446
+       }
+      },
+      {
+       "text": "pound",
+       "box": {
+        "left": 128,
+        "top": 412,
+        "right": 213,
+        "bottom": 446
+       }
+      },
+      {
+       "text": "ripe",
+       "box": {
+        "left": 230,
+        "top": 412,
+        "right": 298,
+        "bottom": 446
+       }
+      },
+      {
+       "text": "tomatoes",
+       "box": {
+        "left": 315,
+        "top": 412,
+        "right": 451,
+        "bottom": 446
+       }
+      }
+     ]
+    },
+    {
+     "text": "- 1 shallot, sliced",
+     "box": {
+      "left": 60,
+      "top": 464,
+      "right": 383,
+      "bottom": 498
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "-",
+       "box": {
+        "left": 60,
+        "top": 464,
+        "right": 77,
+        "bottom": 498
+       }
+      },
+      {
+       "text": "1",
+       "box": {
+        "left": 94,
+        "top": 464,
+        "right": 111,
+        "bottom": 498
+       }
+      },
+      {
+       "text": "shallot,",
+       "box": {
+        "left": 128,
+        "top": 464,
+        "right": 264,
+        "bottom": 498
+       }
+      },
+      {
+       "text": "sliced",
+       "box": {
+        "left": 281,
+        "top": 464,
+        "right": 383,
+        "bottom": 498
+       }
+      }
+     ]
+    },
+    {
+     "text": "- 3 cups coconut milk",
+     "box": {
+      "left": 60,
+      "top": 516,
+      "right": 417,
+      "bottom": 550
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "-",
+       "box": {
+        "left": 60,
+        "top": 516,
+        "right": 77,
+        "bottom": 550
+       }
+      },
+      {
+       "text": "3",
+       "box": {
+        "left": 94,
+        "top": 516,
+        "right": 111,
+        "bottom": 550
+       }
+      },
+      {
+       "text": "cups",
+       "box": {
+        "left": 128,
+        "top": 516,
+        "right": 196,
+        "bottom": 550
+       }
+      },
+      {
+       "text": "coconut",
+       "box": {
+        "left": 213,
+        "top": 516,
+        "right": 332,
+        "bottom": 550
+       }
+      },
+      {
+       "text": "milk",
+       "box": {
+        "left": 349,
+        "top": 516,
+        "right": 417,
+        "bottom": 550
+       }
+      }
+     ]
+    },
+    {
+     "text": "Directions",
+     "box": {
+      "left": 60,
+      "top": 608,
+      "right": 280,
+      "bottom": 642
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "Directions",
+       "box": {
+        "left": 60,
+        "top": 608,
+        "right": 280,
+        "bottom": 642
+       }
+      }
+     ]
+    },
+    {
+     "text": "1. Warm the oil in a deep pan on low heat.",
+     "box": {
+      "left": 60,
+      "top": 668,
+      "right": 774,
+      "bottom": 702
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "1.",
+       "box": {
+        "left": 60,
+        "top": 668,
+        "right": 94,
+        "bottom": 702
+       }
+      },
+      {
+       "text": "Warm",
+       "box": {
+        "left": 111,
+        "top": 668,
+        "right": 179,
+        "bottom": 702
+       }
+      },
+      {
+       "text": "the",
+       "box": {
+        "left": 196,
+        "top": 668,
+        "right": 247,
+        "bottom": 702
+       }
+      },
+      {
+       "text": "oil",
+       "box": {
+        "left": 264,
+        "top": 668,
+        "right": 315,
+        "bottom": 702
+       }
+      },
+      {
+       "text": "in",
+       "box": {
+        "left": 332,
+        "top": 668,
+        "right": 366,
+        "bottom": 702
+       }
+      },
+      {
+       "text": "a",
+       "box": {
+        "left": 383,
+        "top": 668,
+        "right": 400,
+        "bottom": 702
+       }
+      },
+      {
+       "text": "deep",
+       "box": {
+        "left": 417,
+        "top": 668,
+        "right": 485,
+        "bottom": 702
+       }
+      },
+      {
+       "text": "pan",
+       "box": {
+        "left": 502,
+        "top": 668,
+        "right": 553,
+        "bottom": 702
+       }
+      },
+      {
+       "text": "on",
+       "box": {
+        "left": 570,
+        "top": 668,
+        "right": 604,
+        "bottom": 702
+       }
+      },
+      {
+       "text": "low",
+       "box": {
+        "left": 621,
+        "top": 668,
+        "right": 672,
+        "bottom": 702
+       }
+      },
+      {
+       "text": "heat.",
+       "box": {
+        "left": 689,
+        "top": 668,
+        "right": 774,
+        "bottom": 702
+       }
+      }
+     ]
+    },
+    {
+     "text": "2. Add tomatoes and shallot and cook until soft.",
+     "box": {
+      "left": 60,
+      "top": 720,
+      "right": 876,
+      "bottom": 754
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "2.",
+       "box": {
+        "left": 60,
+        "top": 720,
+        "right": 94,
+        "bottom": 754
+       }
+      },
+      {
+       "text": "Add",
+       "box": {
+        "left": 111,
+        "top": 720,
+        "right": 162,
+        "bottom": 754
+       }
+      },
+      {
+       "text": "tomatoes",
+       "box": {
+        "left": 179,
+        "top": 720,
+        "right": 315,
+        "bottom": 754
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 332,
+        "top": 720,
+        "right": 383,
+        "bottom": 754
+       }
+      },
+      {
+       "text": "shallot",
+       "box": {
+        "left": 400,
+        "top": 720,
+        "right": 519,
+        "bottom": 754
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 536,
+        "top": 720,
+        "right": 587,
+        "bottom": 754
+       }
+      },
+      {
+       "text": "cook",
+       "box": {
+        "left": 604,
+        "top": 720,
+        "right": 672,
+        "bottom": 754
+       }
+      },
+      {
+       "text": "until",
+       "box": {
+        "left": 689,
+        "top": 720,
+        "right": 774,
+        "bottom": 754
+       }
+      },
+      {
+       "text": "soft.",
+       "box": {
+        "left": 791,
+        "top": 720,
+        "right": 876,
+        "bottom": 754
+       }
+      }
+     ]
+    },
+    {
+     "text": "3. Add coconut milk and simmer 20 minutes. Serve.",
+     "box": {
+      "left": 60,
+      "top": 772,
+      "right": 893,
+      "bottom": 806
+     },
+     "confidence": 0.97,
+     "elements": [
+      {
+       "text": "3.",
+       "box": {
+        "left": 60,
+        "top": 772,
+        "right": 94,
+        "bottom": 806
+       }
+      },
+      {
+       "text": "Add",
+       "box": {
+        "left": 111,
+        "top": 772,
+        "right": 162,
+        "bottom": 806
+       }
+      },
+      {
+       "text": "coconut",
+       "box": {
+        "left": 179,
+        "top": 772,
+        "right": 298,
+        "bottom": 806
+       }
+      },
+      {
+       "text": "milk",
+       "box": {
+        "left": 315,
+        "top": 772,
+        "right": 383,
+        "bottom": 806
+       }
+      },
+      {
+       "text": "and",
+       "box": {
+        "left": 400,
+        "top": 772,
+        "right": 451,
+        "bottom": 806
+       }
+      },
+      {
+       "text": "simmer",
+       "box": {
+        "left": 468,
+        "top": 772,
+        "right": 570,
+        "bottom": 806
+       }
+      },
+      {
+       "text": "20",
+       "box": {
+        "left": 587,
+        "top": 772,
+        "right": 621,
+        "bottom": 806
+       }
+      },
+      {
+       "text": "minutes.",
+       "box": {
+        "left": 638,
+        "top": 772,
+        "right": 774,
+        "bottom": 806
+       }
+      },
+      {
+       "text": "Serve.",
+       "box": {
+        "left": 791,
+        "top": 772,
+        "right": 893,
+        "bottom": 806
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

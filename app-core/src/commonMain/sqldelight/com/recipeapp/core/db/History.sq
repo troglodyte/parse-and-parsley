@@ -1,0 +1,46 @@
+CREATE TABLE CookedEvent (
+    id TEXT NOT NULL PRIMARY KEY,
+    recipeId TEXT NOT NULL,
+    cookedAt INTEGER NOT NULL,
+    note TEXT,
+    updatedAt INTEGER NOT NULL
+);
+CREATE INDEX CookedEvent_recipe ON CookedEvent(recipeId);
+
+CREATE TABLE ImportRecord (
+    id TEXT NOT NULL PRIMARY KEY,
+    recipeId TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    sourceUrl TEXT,
+    snapshotText TEXT,
+    -- relative paths under the image store, one per line
+    snapshotFiles TEXT NOT NULL DEFAULT '',
+    createdAt INTEGER NOT NULL,
+    updatedAt INTEGER NOT NULL
+);
+CREATE INDEX ImportRecord_recipe ON ImportRecord(recipeId);
+
+insertCooked:
+INSERT INTO CookedEvent(id, recipeId, cookedAt, note, updatedAt) VALUES (?, ?, ?, ?, ?);
+
+cookedFor:
+SELECT * FROM CookedEvent WHERE recipeId = ? ORDER BY cookedAt, id;
+
+cookedById:
+SELECT * FROM CookedEvent WHERE id = ?;
+
+deleteCooked:
+DELETE FROM CookedEvent WHERE id = ?;
+
+deleteCookedFor:
+DELETE FROM CookedEvent WHERE recipeId = ?;
+
+insertImport:
+INSERT INTO ImportRecord(id, recipeId, kind, sourceUrl, snapshotText, snapshotFiles, createdAt, updatedAt)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+importFor:
+SELECT * FROM ImportRecord WHERE recipeId = ?;
+
+deleteImportFor:
+DELETE FROM ImportRecord WHERE recipeId = ?;
