@@ -63,7 +63,7 @@ Figtree is bundled with the app (SIL Open Font License, with its license file), 
 ## Builder's calls, open to correction
 
 - The screen stays on while a recipe is open on Android, and goes back to normal on leaving it.
-- Library cards show total time in place of tags and cooked count. This adds the total time to the library query; the database schema doesn't change.
+- Library cards show total time in place of tags and cooked count. (Changed on 2026-12-23: the tags are back, under the time.) This adds the total time to the library query; the database schema doesn't change.
 - The page title reads "Recipes" instead of "Parse and Parsley". The name stays on the app icon and in Settings.
 - On wide windows the content stays centered with a maximum width, and the library grid adds columns.
 

@@ -226,7 +226,7 @@ private fun EmptyState(why: Empty, onClear: () -> Unit, onShowArchived: () -> Un
 private fun RecipeRow(r: RecipeSummary, images: ImageStore, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         StoredImage(images, r.heroImage, r.title, Modifier.size(64.dp).clip(MaterialTheme.shapes.small))
-        Column(Modifier.weight(1f)) { TitleAndTime(r) }
+        Column(Modifier.weight(1f)) { Caption(r) }
     }
 }
 
@@ -234,17 +234,20 @@ private fun RecipeRow(r: RecipeSummary, images: ImageStore, onClick: () -> Unit)
 private fun RecipeCard(r: RecipeSummary, images: ImageStore, onClick: () -> Unit) {
     Column(Modifier.fillMaxWidth().clickable(onClick = onClick), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         StoredImage(images, r.heroImage, r.title, Modifier.fillMaxWidth().aspectRatio(1f).clip(MaterialTheme.shapes.medium))
-        TitleAndTime(r)
+        Caption(r)
     }
 }
 
+/** The title, then the total time and the tags where there are any. Tags are written as on their filter chips. */
 @Composable
-private fun TitleAndTime(r: RecipeSummary) {
+private fun Caption(r: RecipeSummary) {
     Text(r.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
-    r.totalTime?.takeIf { it.isNotBlank() }?.let {
-        Text(
-            it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1, overflow = TextOverflow.Ellipsis,
-        )
-    }
+    r.totalTime?.takeIf { it.isNotBlank() }?.let { Detail(it, maxLines = 1) }
+    if (r.tags.isNotEmpty()) Detail(r.tags.joinToString(" ") { "#$it" }, maxLines = 2)
 }
+
+@Composable
+private fun Detail(text: String, maxLines: Int) = Text(
+    text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+    maxLines = maxLines, overflow = TextOverflow.Ellipsis,
+)

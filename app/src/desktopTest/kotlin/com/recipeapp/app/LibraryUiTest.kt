@@ -227,4 +227,15 @@ class LibraryUiTest {
         await("Pancakes")
         chip("Archived").assertIsSelected()
     }
+
+    @Test fun theGridAndTheListShowTheTags() = runComposeUiTest {
+        env.repo.setTags(env.save("Stew", "beef", totalTime = "2 hours").id, listOf("Winter", "Dinner"))
+        env.save("Toast", "bread")
+        launch()
+        await("Stew")
+        onNode(hasText("Stew") and hasText("2 hours") and hasText("#Dinner #Winter")).assertIsDisplayed()
+        icon("More options")
+        click("Show as list")
+        onNode(hasText("Stew") and hasText("2 hours") and hasText("#Dinner #Winter")).assertIsDisplayed()
+    }
 }
