@@ -23,17 +23,21 @@ class DraftKeeper(private val store: DraftStore, private val repo: RecipeReposit
 
     private fun load(): Draft? {
         val found = store.read()
-        if (found != null && isOrphan(found)) {
+        if (found != null && isStale(found)) {
             store.clear()
             return null
         }
         return found
     }
 
-    private fun isOrphan(draft: Draft) = draft is Draft.Edit && repo.get(draft.recipeId) == null
+    /** An edit whose recipe is gone, or a review that was saved just before the app was killed. */
+    private fun isStale(draft: Draft) = when (draft) {
+        is Draft.Edit -> repo.get(draft.recipeId) == null
+        is Draft.Review -> repo.get(draft.memo.recipeId) != null
+    }
 
-    /** Drops the waiting edit of a recipe that has been deleted since. */
-    fun dropOrphan() { if (draft?.let(::isOrphan) == true) discard() }
+    /** Drops a waiting draft that has nothing left to finish. */
+    fun dropStale() { if (draft?.let(::isStale) == true) discard() }
 
     /** The editor for recipe [id], with the draft of it if there is one. Null when the recipe no longer exists. */
     fun openEdit(id: String): EditState? {

@@ -3,6 +3,7 @@ package com.recipeapp.app.drafts
 import com.recipeapp.app.editor.RecipeForm
 import com.recipeapp.app.importing.ReviewContent
 import com.recipeapp.app.review.ReviewMemo
+import com.recipeapp.core.data.UuidGenerator
 import com.recipeapp.core.importing.ImportOutcome
 import com.recipeapp.core.importing.MultiRecipe
 import com.recipeapp.core.markdown.CookedEntry
@@ -47,6 +48,8 @@ private class ReviewDto(
     val details: DetailsDto?,
     val snapshot: SnapshotDto?,
     val extracted: ExtractedDto?,
+    /** Missing in drafts of version 0.1 of the app. */
+    val recipeId: String? = null,
 )
 
 @Serializable
@@ -122,6 +125,7 @@ private fun ReviewMemo.toDto(put: (ByteArray) -> String) = ReviewDto(
             e.multiRecipe?.sections?.map { SectionDto(it.name, it.ingredientText) }, e.lowConfidenceLines,
         )
     },
+    recipeId,
 )
 
 private fun ReviewDto.toMemo(get: (String) -> ByteArray): ReviewMemo {
@@ -145,7 +149,7 @@ private fun ReviewDto.toMemo(get: (String) -> ByteArray): ReviewMemo {
         RecipeDetails(d.attribution, d.prepTime, d.cookTime, d.tags, d.rating, d.archived, d.cooked.map { CookedEntry(it.cookedAt, it.note) })
     }
     val content = ReviewContent(original, provenance, handEntered, warnings, unexplained, snapshot, extracted, notice, details)
-    return ReviewMemo(content, original, form.toForm(get), oneRecipeConfirmed)
+    return ReviewMemo(content, original, form.toForm(get), oneRecipeConfirmed, recipeId ?: UuidGenerator.newId())
 }
 
 private fun RecipeForm.toDto(put: (ByteArray) -> String) = FormDto(

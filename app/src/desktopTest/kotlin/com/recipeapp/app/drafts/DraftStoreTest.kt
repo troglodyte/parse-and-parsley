@@ -194,4 +194,15 @@ class DraftStoreTest {
         val file = File(folder, "not-a-folder").apply { writeText("x") }
         DraftStore(File(file, "drafts").absolutePath).apply { write(Draft.Edit("r1", form, 0)); await(); clear(); await() }
     }
+
+    @Test fun theRecipeIdIsKeptAndADraftOfVersion01WithoutOneStillOpens() {
+        val memo = imageMemo()
+        store().apply { write(Draft.Review(memo)); await() }
+        assertEquals(memo.recipeId, assertIs<Draft.Review>(store().read()).memo.recipeId)
+        val json = File(folder, "draft.json")
+        val old = json.readText().replace(",\"recipeId\":\"${memo.recipeId}\"", "")
+        assertTrue(memo.recipeId !in old)
+        json.writeText(old)
+        assertEquals("Soup", assertIs<Draft.Review>(store().read()).title)
+    }
 }

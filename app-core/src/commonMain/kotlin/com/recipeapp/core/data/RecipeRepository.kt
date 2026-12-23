@@ -54,12 +54,12 @@ class RecipeRepository(
     /**
      * Saves a reviewed draft as a new recipe, with its hero image bytes and the import snapshot if given.
      * Everything a draft cannot carry ([extras]: tags, rating, times, cooked dates...) goes in the same transaction,
-     * so a failure leaves no half-saved recipe behind.
+     * so a failure leaves no half-saved recipe behind. A caller that must recognise the recipe later chooses its [id].
      */
     fun saveNew(
         draft: RecipeDraft, sourceKind: SourceKind, snapshot: ImportSnapshot? = null, extras: NewRecipeExtras = NewRecipeExtras(),
+        id: String = ids.newId(),
     ): Recipe {
-        val id = ids.newId()
         val now = clock.nowMillis()
         var recipe = draft.toRecipe(id, sourceKind, now).copy(
             attribution = extras.attribution, prepTime = extras.prepTime, cookTime = extras.cookTime,

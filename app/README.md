@@ -20,7 +20,6 @@ An unsaved edit or an open Review survives the system killing the app, a swipe a
 - Files are in `filesDir/drafts` (desktop: `~/.local/share/recipe-app-dev/drafts`): `draft.json` and one `.bin` per picture or PDF. They are not part of backups. A draft that can't be read is removed.
 - Typing is stored after a 500 ms pause, and at once when the app leaves the foreground.
 - Not kept: a crop in progress, the chosen tab and scroll position, an AI retry that was still running.
-- A kill in the few milliseconds between saving a new recipe and removing its draft would offer that review again, and saving it again would make a second copy.
 
 Checked on 2026-12-22 (Pixel 9 emulator, debug build), for a changed Edit and for a Review of a shared image (one page):
 

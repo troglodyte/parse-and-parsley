@@ -3,6 +3,7 @@ package com.recipeapp.app.drafts
 import com.recipeapp.app.TestEnv
 import com.recipeapp.app.importing.ImportPhase
 import com.recipeapp.app.importing.createImportState
+import com.recipeapp.app.review.ReviewState
 import com.recipeapp.core.importing.ImportSource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -117,5 +118,36 @@ class DraftKeeperTest {
         assertIs<Draft.Review>(stored())
         imports.reset()
         assertNull(stored())
+    }
+
+    private val pancakes = ImportSource.Text("Pancakes\n\nIngredients\n2 cups flour\n1 cup milk\n\nMethod\n1. Mix.\n2. Fry.")
+
+    private fun pancakeCount() = runBlocking { env.repo.observeLibrary().first().count { it.title == "Pancakes" } }
+
+    /** Leaves a finished import waiting on Review, and returns its review as a restarted app opens it. */
+    private fun reopenedReview(): ReviewState {
+        val first = keeper()
+        val imports = createImportState(env.graph(), CoroutineScope(Dispatchers.Unconfined), onReviewReady = first::keep)
+        imports.start(pancakes)
+        runBlocking { withTimeout(5_000) { imports.phase.first { it is ImportPhase.Reviewing } } }
+        first.flush()
+        val again = createImportState(env.graph(), CoroutineScope(Dispatchers.Unconfined))
+        assertTrue(keeper().resumeReview(again))
+        return assertIs<ImportPhase.Reviewing>(again.phase.value).review
+    }
+
+    @Test fun aReviewSavedJustBeforeAKillIsNotOfferedAgain() {
+        reopenedReview().save() // killed here: the draft was never removed
+        val keeper = keeper()
+        assertNull(keeper.draft)
+        keeper.flush()
+        assertTrue(env.draftFolder.list().orEmpty().isEmpty())
+        assertEquals(1, pancakeCount())
+    }
+
+    @Test fun aReviewThatWasNotSavedIsStillOffered() {
+        reopenedReview()
+        assertIs<Draft.Review>(keeper().draft)
+        assertEquals(0, pancakeCount())
     }
 }

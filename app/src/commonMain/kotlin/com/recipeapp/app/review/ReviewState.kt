@@ -12,6 +12,7 @@ import com.recipeapp.app.importing.ReviewContent
 import com.recipeapp.app.importing.toStep
 import com.recipeapp.core.data.NewRecipeExtras
 import com.recipeapp.core.data.RecipeRepository
+import com.recipeapp.core.data.UuidGenerator
 import com.recipeapp.core.importing.AiChoice
 import com.recipeapp.core.importing.PdfPageRenderer
 import com.recipeapp.core.model.ImportSnapshot
@@ -50,6 +51,8 @@ class ReviewMemo(
     val original: RecipeForm,
     val form: RecipeForm,
     val oneRecipeConfirmed: Boolean,
+    /** The id the recipe will be saved under, by which a draft left behind after the save is recognised. */
+    val recipeId: String = UuidGenerator.newId(),
 )
 
 /**
@@ -74,6 +77,7 @@ class ReviewState(
     val snapshot: ImportSnapshot? get() = content.snapshot
     val sourceKind: SourceKind? get() = content.snapshot?.kind
 
+    private var recipeId = UuidGenerator.newId()
     private var oneRecipeConfirmed = false
     private val _info = MutableStateFlow(infoOf(initial))
     val info: StateFlow<ReviewInfo> = _info
@@ -99,10 +103,11 @@ class ReviewState(
     val cloudAvailable: Boolean get() = content.extracted != null && cloudKeyPresent()
     val canRetry: Boolean get() = content.extracted != null
 
-    fun memo() = ReviewMemo(content, editor.baseline, editor.form.value, oneRecipeConfirmed)
+    fun memo() = ReviewMemo(content, editor.baseline, editor.form.value, oneRecipeConfirmed, recipeId)
 
     /** Takes up a review where [memo] left it; this state was built from `memo.content`. */
     fun restore(memo: ReviewMemo) {
+        recipeId = memo.recipeId
         oneRecipeConfirmed = memo.oneRecipeConfirmed
         editor.restore(memo.original, memo.form)
         _info.value = infoOf(content)
@@ -234,7 +239,7 @@ class ReviewState(
             cookTime = form.cookTime.trim().ifEmpty { null }, rating = form.rating, tags = form.tags,
             archived = extras?.archived ?: false, cooked = extras?.cooked.orEmpty(),
         )
-        val saved = repo.saveNew(form.toDraft(content.provenance), snapshot?.kind ?: SourceKind.TEXT, snapshot, extrasToSave)
+        val saved = repo.saveNew(form.toDraft(content.provenance), snapshot?.kind ?: SourceKind.TEXT, snapshot, extrasToSave, recipeId)
         _savedId.value = saved.id
         return saved.id
     }

@@ -61,7 +61,7 @@ fun DraftAutosave(keeper: DraftKeeper, edit: EditState?, imports: ImportState) {
 /** Offers the waiting draft at the top of the library. Not a dialog: the rest of the app stays usable. */
 @Composable
 fun DraftCard(keeper: DraftKeeper, onContinue: (Draft) -> Unit) {
-    LaunchedEffect(keeper) { keeper.dropOrphan() } // a recipe may have been deleted since the library was last shown
+    LaunchedEffect(keeper) { keeper.dropStale() } // a recipe may have been deleted since the library was last shown
     val draft = keeper.draft ?: return
     Column(
         Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.tertiaryContainer, RoundedCornerShape(8.dp)).padding(12.dp),
