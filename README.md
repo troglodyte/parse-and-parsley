@@ -28,7 +28,21 @@ Imports use built-in rules first.
 If those can't read a recipe, the app can use Google's Gemini with your own API key, and by default it asks before sending anything.
 On-device AI is not connected yet.
 
-## Requirements
+## Install on a phone
+
+You need Android 8.0 or later.
+
+1. On the phone, open the [latest release](https://github.com/troglodyte/parse-and-parsley/releases/latest) and download the `.apk` file.
+2. Open the file. If Android asks, allow your browser or file manager to install unknown apps.
+3. Tap **Install**.
+
+To update, install a newer release over the old one: your recipes stay.
+[Obtainium](https://github.com/ImranR98/Obtainium) can do that for you.
+Uninstalling the app deletes its recipes, so save a backup first in **Settings**.
+
+Importing from a YouTube link usually needs your own Gemini API key, which you can add in **Settings**.
+
+## Requirements for building
 
 - JDK 21
 - The Android SDK with platform 36
@@ -66,7 +80,14 @@ Build the release app:
 ./gradlew :androidApp:assembleRelease
 ```
 
-The release APK is unsigned, so it has to be signed before a phone will install it.
+Without a signing key the release APK is unsigned, and a phone will not install it.
+To sign it with your own key, add a line to `local.properties` that points to a file outside the repository:
+
+```properties
+signing.properties=/path/to/signing.properties
+```
+
+That file holds `storeFile`, `storePassword`, `keyAlias` and `keyPassword`.
 
 A desktop version exists for development:
 
