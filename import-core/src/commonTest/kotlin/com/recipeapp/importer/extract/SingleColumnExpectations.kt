@@ -91,4 +91,30 @@ object SingleColumnExpectations {
             d.steps,
         )
     }
+
+    /** A small "Ingredients" link above the recipe, scale buttons, bold lead-ins, a raised fraction, a page break in the list. */
+    fun beanAndSquashStew(doc: ImportDocument) {
+        val d = draft(doc)
+        assertEquals("Bean and Squash Stew", d.title)
+        assertEquals("Serves 6", d.yield)
+        assertEquals(
+            listOf(
+                // "Stew" is a group name without "For the": kept, but as a line of the list.
+                null to listOf(
+                    "Stew", "2 tablespoons olive oil",
+                    "1 small squash, peeled, seeded and cut into pieces about the size of a walnut (about 2 pounds)",
+                    "1⁄2 cup red lentils", "1 onion", "kosher salt", "2 cans white beans, drained",
+                ),
+            ),
+            groups(d).map { (name, items) -> name to items.map { it.replace(" ⁄ ", "⁄") } },
+        )
+        assertEquals(
+            listOf(
+                "Warm the oil in a wide pot over medium heat, then add the onion with a good pinch of salt and cook it slowly until it is soft.",
+                "Add the squash and the lentils with enough water to cover them, and simmer until both are tender, which takes about half an hour.",
+                "Stir in the beans and heat through.",
+            ),
+            d.steps,
+        )
+    }
 }

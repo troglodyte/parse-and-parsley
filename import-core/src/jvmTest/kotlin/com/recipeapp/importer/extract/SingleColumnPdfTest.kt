@@ -12,4 +12,5 @@ class SingleColumnPdfTest {
     @Test fun plainPage() = SingleColumnExpectations.lemonBarleySoup(read("lemon-barley-soup"))
     @Test fun blogPageWithSidebarAndPageBreak() = SingleColumnExpectations.appleOatBars(read("apple-oat-bars"))
     @Test fun unnumberedSteps() = SingleColumnExpectations.skilletGreens(read("skillet-greens"))
+    @Test fun recipeCardWithControls() = SingleColumnExpectations.beanAndSquashStew(read("bean-and-squash-stew"))
 }

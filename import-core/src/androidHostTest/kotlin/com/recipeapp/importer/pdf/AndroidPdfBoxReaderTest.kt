@@ -86,5 +86,6 @@ class AndroidPdfBoxReaderTest {
         SingleColumnExpectations.lemonBarleySoup(read("lemon-barley-soup"))
         SingleColumnExpectations.appleOatBars(read("apple-oat-bars"))
         SingleColumnExpectations.skilletGreens(read("skillet-greens"))
+        SingleColumnExpectations.beanAndSquashStew(read("bean-and-squash-stew"))
     }
 }

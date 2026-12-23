@@ -72,4 +72,35 @@ class FlowingTextTest {
         text(page(0, L("THE TIN KETTLE", 70.0, h = 20.0), L("Plum Pie", 110.0, h = 15.0),
             L("A pie for late summer, when plums are cheap.", 140.0)), title = "Plum Pie - The Tin Kettle"),
     )
+
+    @Test fun shortIngredientsStayApartInLowerCaseAndAcrossPages() = assertEquals(
+        listOf(wide + " so on.", "2 tablespoons olive oil", "salt and pepper", "1 onion", "kosher salt"),
+        text(
+            page(0, L(wide, 100.0), L("so on.", 113.0)),
+            page(1, L("2 tablespoons olive oil", 100.0), L("salt and pepper", 113.0), L("1 onion", 126.0)),
+            page(2, L("kosher salt", 100.0)),
+        ),
+    )
+
+    @Test fun slightlyTallerBoldWordsDoNotSplitALine() = assertEquals(
+        listOf("$wide then serve."), text(page(0, L(wide, 100.0, h = 7.5), L("then serve.", 113.0))),
+    )
+
+    @Test fun pageNumbersOfOtherBrowsersAreDropped() = assertEquals(
+        listOf("1. $wide then serve."),
+        text(
+            page(0, L("1. $wide", 700.0), L("1 of 2 12/23/26, 11:18", 780.0)),
+            page(1, L("then serve.", 80.0), L("https://example.com/soup Page 2 of 2", 780.0)),
+        ),
+    )
+
+    @Test fun aSidebarLineJustAboveDoesNotHideTheLineStep() = assertEquals(
+        listOf("About me", "$wide then serve."),
+        text(page(0, L("About me", 96.0, x = 400.0), L(wide, 100.0), L("then serve.", 113.0))),
+    )
+
+    @Test fun oddWordsAreHarmless() {
+        assertEquals(listOf("a b"), text(page(0, L("a  b", 100.0, h = 0.0))))
+        assertEquals(listOf(""), text(page(0)))
+    }
 }
