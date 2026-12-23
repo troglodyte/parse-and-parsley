@@ -2,6 +2,7 @@ package com.recipeapp.importer.pdf
 
 import androidx.test.core.app.ApplicationProvider
 import com.recipeapp.importer.extract.LayoutRuleExtractor
+import com.recipeapp.importer.extract.SingleColumnExpectations
 import com.recipeapp.importer.model.RecipeDraft
 import com.recipeapp.importer.model.SourceKind
 import kotlinx.serialization.json.Json
@@ -76,5 +77,14 @@ class AndroidPdfBoxReaderTest {
         val doc = reader.read(privateFile("sources/atk/Sausage_and_White_Bean_Soup_1.pdf").readBytes())
         assertEquals(1, doc.images.size)
         assertTrue(doc.images[0].bytes!!.isNotEmpty())
+    }
+
+    /** The committed browser printouts: the same expectations as the desktop reader's `SingleColumnPdfTest`. */
+    @Test
+    fun singleColumnPrintoutsAreRead() {
+        fun read(name: String) = reader.read(File(corpusDir, "pdf/$name.pdf").readBytes())
+        SingleColumnExpectations.lemonBarleySoup(read("lemon-barley-soup"))
+        SingleColumnExpectations.appleOatBars(read("apple-oat-bars"))
+        SingleColumnExpectations.skilletGreens(read("skillet-greens"))
     }
 }

@@ -216,6 +216,19 @@ class ImportServiceTest {
         assertEquals(SourceKind.PDF, out.snapshot.kind)
     }
 
+    /** Printed web pages: one column of text, read by the text rules without asking for AI, and offered as one recipe. */
+    @Test fun printedWebPagesAreReadWithoutAi() = runTest {
+        val titles = listOf("lemon-barley-soup", "apple-oat-bars", "skillet-greens").map { name ->
+            val bytes = java.io.File(checkNotNull(System.getProperty("corpus.dir")), "pdf/$name.pdf").readBytes()
+            val out = service(pdf = { com.recipeapp.importer.pdf.PdfBoxReader().read(it) }).import(ImportSource.PdfBytes(bytes))
+            val extracted = assertIs<ImportOutcome.Extracted>(out)
+            assertNull(extracted.multiRecipe, "$name is one recipe")
+            assertIs<ImportResult.Success>(extracted.result).draft.title
+        }
+        assertEquals(listOf("Lemon Barley Soup", "Apple Oat Bars", "Skillet Greens"), titles)
+        assertTrue(asked.isEmpty())
+    }
+
     @Test fun unreadablePdfIsReported() = runTest {
         val out = service(pdf = PdfReader { error("bad") }).import(ImportSource.PdfBytes(byteArrayOf(1)))
         assertIs<ImportOutcome.Unreadable>(out)

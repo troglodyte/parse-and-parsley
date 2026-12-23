@@ -21,7 +21,7 @@ Small known issues:
 
 - On-device AI is not connected: `AndroidGraph` passes `onDevice = null`, so Settings says "Not used yet" on every phone. When it is connected, that text must tell "not supported" from "needs a download". Decide after the Gemini Nano evaluation.
 - `docs/screenshots/shopping.png` still shows "Head garlic"; the app now lists it under Garlic, as "1 head".
-- A PDF with a single column of text (a printed blog page, for example) is not read: PDFs only go through the two-column layout rules, not the text rules.
+- Single-column PDFs (printed web pages) are read by the text rules, through `flowingText()`. It is tuned on three self-made Chrome printouts in `corpus/pdf/`; real blog pages and other browsers are not tried yet.
 - `docs/screenshots/library.png` was taken before the cards showed tags.
 - There is one draft slot. Changing another recipe, or finishing another import, replaces a waiting draft without asking.
 - Draft notes are joined into one text when a recipe is saved.

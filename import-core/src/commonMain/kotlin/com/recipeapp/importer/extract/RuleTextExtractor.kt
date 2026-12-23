@@ -7,7 +7,8 @@ import com.recipeapp.importer.model.Provenance
 import com.recipeapp.importer.model.RecipeDraft
 
 /**
- * Flowing text (web page body, pasted text): walks [ImportDocument.plainText] line by line.
+ * Flowing text (web page body, pasted text, single-column PDF): walks [ImportDocument.plainText], or for a PDF its
+ * [flowingText], line by line.
  * Section headings (`Ingredients`, `Method`, `Notes`, …) switch what each following line becomes;
  * text with no section headings at all opens sections at the first ingredient-like or numbered line.
  * Lines outside any section that are neither the title nor a yield above the first section are returned as leftovers.
@@ -17,12 +18,17 @@ class RuleTextExtractor : Extractor {
     override fun extract(doc: ImportDocument): RecipeDraft? = extractWithLeftovers(doc)?.first
 
     override fun extractWithLeftovers(doc: ImportDocument): Pair<RecipeDraft, List<String>>? {
-        val lines = doc.plainText?.lines()?.map { it.trim() }?.filter { it.isNotEmpty() } ?: return null
+        val lines = (doc.plainText ?: doc.flowingText()).lines().map { it.trim() }.filter { it.isNotEmpty() }
         if (lines.count { IngredientLineParser.looksLikeIngredient(stripBullet(it)) } < 2) return null
         val headed = lines.any { sectionHeading(it.trimStart('#').trim()) != null }
         val walk = Walk(doc.title?.trim()?.ifEmpty { null }, implicitSections = !headed)
         lines.forEachIndexed { index, line -> walk.read(line, isFirst = index == 0) }
         return walk.draft(doc) to walk.leftovers
+    }
+
+    internal object Headings {
+        /** Whether [text] is a heading such as `Ingredients` or `Method`. */
+        fun isSection(text: String) = sectionHeading(text) != null
     }
 
     private enum class Section { INGREDIENTS, STEPS, NOTES }
