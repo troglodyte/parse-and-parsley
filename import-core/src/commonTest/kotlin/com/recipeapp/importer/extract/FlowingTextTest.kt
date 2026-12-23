@@ -82,6 +82,11 @@ class FlowingTextTest {
         ),
     )
 
+    @Test fun aLongIngredientThatIsNotFullStaysApart() = assertEquals(
+        listOf("$wide so on.", "3 tablespoons olive oil, plus more", "kosher salt"),
+        text(page(0, L(wide, 100.0), L("so on.", 113.0), L("3 tablespoons olive oil, plus more", 140.0), L("kosher salt", 153.0))),
+    )
+
     @Test fun slightlyTallerBoldWordsDoNotSplitALine() = assertEquals(
         listOf("$wide then serve."), text(page(0, L(wide, 100.0, h = 7.5), L("then serve.", 113.0))),
     )
