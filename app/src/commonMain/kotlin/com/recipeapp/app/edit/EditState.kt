@@ -22,6 +22,8 @@ class EditState(private val recipe: Recipe, private val repo: RecipeRepository) 
     internal var draftEnded = false
 
     val editor = RecipeEditor(RecipeForm.fromRecipe(recipe))
+    /** The tags to suggest while one is typed. */
+    val knownTags: List<String> = repo.tagsInUse()
     val original: ImportRecord? = repo.getImportRecord(recipe.id)
 
     private val _saved = MutableStateFlow(false)

@@ -24,6 +24,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,6 +32,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
@@ -39,13 +41,18 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.recipeapp.app.editor.RecipeEditor
 import com.recipeapp.app.editor.RecipeForm
+import com.recipeapp.app.editor.splitTags
 import com.recipeapp.app.ui.Stars
+import com.recipeapp.app.ui.TagSuggestions
+import com.recipeapp.app.ui.completeTag
+import com.recipeapp.app.ui.suggestTags
+import com.recipeapp.app.ui.tagAt
 
 private val FOUR_FIELDS_WIDTH = 600.dp
 
-/** Inline editor for every field. Works on any [RecipeEditor], so edit mode can use it unchanged. */
+/** Inline editor for every field. Works on any [RecipeEditor], so edit mode can use it unchanged. [knownTags] are suggested. */
 @Composable
-fun EditorPane(editor: RecipeEditor, modifier: Modifier = Modifier) {
+fun EditorPane(editor: RecipeEditor, knownTags: List<String>, modifier: Modifier = Modifier) {
     val f by editor.form.collectAsState()
     Column(modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Field("Title", f.title, editor::setTitle)
@@ -82,10 +89,33 @@ fun EditorPane(editor: RecipeEditor, modifier: Modifier = Modifier) {
 
         Heading("Notes, tags and rating")
         Field("Notes", f.notes, editor::setNotes, singleLine = false)
-        var tagsText by remember(f.tags) { mutableStateOf(f.tags.joinToString(", ")) }
-        Field("Tags (comma separated)", tagsText, { tagsText = it; editor.setTagsText(it) })
+        TagsField(f.tags, knownTags, editor::setTagsText)
         Stars(f.rating, onRate = editor::setRating, size = 28)
         Field("Source link", f.sourceUrl.orEmpty(), editor::setSourceUrl)
+    }
+}
+
+/** Comma separated. The suggestions are for the tag at the cursor. */
+@Composable
+private fun TagsField(tags: List<String>, knownTags: List<String>, onChange: (String) -> Unit) {
+    fun textOf(tags: List<String>) = tags.joinToString(", ").let { TextFieldValue(it, TextRange(it.length)) }
+    var value by remember { mutableStateOf(textOf(tags)) }
+    var focused by remember { mutableStateOf(false) }
+    // Only for tags that changed elsewhere (a restored draft): the text as typed, trailing comma included, stays.
+    LaunchedEffect(tags) { if (splitTags(value.text) != tags) value = textOf(tags) }
+    val typed = tagAt(value.text, value.selection.start)
+    TagSuggestions(
+        if (focused) suggestTags(typed, knownTags, taken = splitTags(value.text)) else emptyList(),
+        onPick = { tag ->
+            val (text, cursor) = completeTag(value.text, value.selection.start, tag)
+            value = TextFieldValue(text, TextRange(cursor))
+            onChange(text)
+        },
+    ) {
+        OutlinedTextField(
+            value, { value = it; onChange(it.text) }, label = { Text("Tags (comma separated)") }, singleLine = true,
+            modifier = Modifier.fillMaxWidth().fieldBackground().onFocusChanged { focused = it.isFocused }, colors = fieldColors(),
+        )
     }
 }
 

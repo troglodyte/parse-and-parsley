@@ -43,11 +43,11 @@ fun EditScreen(state: EditState, onLeave: () -> Unit, onSaved: () -> Unit) {
             Button(onClick = { state.save(); onSaved() }, enabled = form.title.isNotBlank()) { Text("Save") }
         }
         BoxWithConstraints(Modifier.fillMaxSize()) {
-            if (original == null) EditorPane(state.editor, Modifier.fillMaxSize())
+            if (original == null) EditorPane(state.editor, state.knownTags, Modifier.fillMaxSize())
             else if (maxWidth >= WIDE) {
                 Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     OriginalText(original.sourceUrl, original.snapshotText, Modifier.weight(1f).fillMaxSize())
-                    EditorPane(state.editor, Modifier.weight(1.3f).fillMaxSize())
+                    EditorPane(state.editor, state.knownTags, Modifier.weight(1.3f).fillMaxSize())
                 }
             } else {
                 var tab by remember { mutableStateOf(1) }
@@ -57,7 +57,7 @@ fun EditScreen(state: EditState, onLeave: () -> Unit, onSaved: () -> Unit) {
                         Tab(tab == 1, { tab = 1 }, text = { Text("Edit") })
                     }
                     if (tab == 0) OriginalText(original.sourceUrl, original.snapshotText, Modifier.fillMaxSize().padding(top = 8.dp))
-                    else EditorPane(state.editor, Modifier.fillMaxSize().padding(top = 8.dp))
+                    else EditorPane(state.editor, state.knownTags, Modifier.fillMaxSize().padding(top = 8.dp))
                 }
             }
         }

@@ -109,11 +109,11 @@ fun ReviewScreen(state: ReviewState, cropper: ImageCropper?, onLeave: () -> Unit
                 }
 
                 BoxWithConstraints(Modifier.fillMaxSize()) {
-                    if (!hasSource) EditorPane(state.editor, Modifier.fillMaxSize())
+                    if (!hasSource) EditorPane(state.editor, state.knownTags, Modifier.fillMaxSize())
                     else if (maxWidth >= WIDE) {
                         Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                             SourcePanel(state, info.unexplained, Modifier.weight(1f).fillMaxSize(), info.lowConfidence, heroPick)
-                            EditorPane(state.editor, Modifier.weight(1.3f).fillMaxSize())
+                            EditorPane(state.editor, state.knownTags, Modifier.weight(1.3f).fillMaxSize())
                         }
                     } else {
                         var tab by remember { mutableStateOf(1) }
@@ -123,7 +123,7 @@ fun ReviewScreen(state: ReviewState, cropper: ImageCropper?, onLeave: () -> Unit
                                 Tab(tab == 1, { tab = 1 }, text = { Text("Edit") })
                             }
                             if (tab == 0) SourcePanel(state, info.unexplained, Modifier.fillMaxSize().padding(top = 8.dp), info.lowConfidence, heroPick)
-                            else EditorPane(state.editor, Modifier.fillMaxSize().padding(top = 8.dp))
+                            else EditorPane(state.editor, state.knownTags, Modifier.fillMaxSize().padding(top = 8.dp))
                         }
                     }
                 }

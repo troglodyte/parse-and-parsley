@@ -41,7 +41,7 @@ class RecipeEditor(initial: RecipeForm) {
     /** Tapping the current rating clears it. */
     fun setRating(stars: Int) = edit { it.copy(rating = if (stars == it.rating) 0 else stars.coerceIn(0, 5)) }
     /** Comma separated, as typed in the tags box. */
-    fun setTagsText(text: String) = edit { f -> f.copy(tags = text.split(',').map { it.trim() }.filter { it.isNotEmpty() }) }
+    fun setTagsText(text: String) = edit { f -> f.copy(tags = splitTags(text)) }
 
     // ---- ingredient groups ----
     fun addGroup(name: String? = "") = edit { it.copy(groups = it.groups + IngredientGroup(name, emptyList())) }
@@ -94,3 +94,6 @@ private fun <T> List<T>.moved(index: Int, by: Int): List<T> {
     if (index !in indices || to !in indices) return this
     return toMutableList().also { it.add(to, it.removeAt(index)) }
 }
+
+/** The tags in a comma separated text. */
+internal fun splitTags(text: String): List<String> = text.split(',').map { it.trim() }.filter { it.isNotEmpty() }

@@ -26,5 +26,5 @@ DELETE FROM RecipeTag WHERE recipeId = ?;
 tagNamesFor:
 SELECT t.name FROM RecipeTag rt JOIN Tag t ON t.id = rt.tagId WHERE rt.recipeId = ? ORDER BY t.name COLLATE NOCASE;
 
-allTagNames:
-SELECT name FROM Tag ORDER BY name COLLATE NOCASE;
+tagNamesInUse:
+SELECT name FROM Tag WHERE id IN (SELECT tagId FROM RecipeTag) ORDER BY name COLLATE NOCASE;

@@ -153,6 +153,9 @@ class RecipeRepository(
         recipes.setArchived(archived.toLong(), clock.nowMillis(), id)
     }
 
+    /** Every tag that some recipe has, archived ones included, in alphabetical order. */
+    fun tagsInUse(): List<String> = tagging.tagNamesInUse().executeAsList()
+
     /** Replaces the tag set. Names are trimmed, blanks dropped, and duplicates ignoring case dropped. */
     fun setTags(id: String, tags: List<String>) {
         val now = clock.nowMillis()

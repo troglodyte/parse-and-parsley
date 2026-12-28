@@ -83,6 +83,7 @@ class DetailState(
 
     fun removeCooked(eventId: String) = change { repo.removeCooked(eventId) }
     fun saveNotes(markdown: String) = change { repo.update(it.copy(notes = markdown)) }
+    fun knownTags(): List<String> = repo.tagsInUse()
     fun setTags(tags: List<String>) = change { repo.setTags(id, tags) }
     fun toggleArchived() = change { repo.setArchived(id, !it.archived) }
     fun delete() { repo.delete(id); _recipe.value = null }

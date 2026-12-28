@@ -74,6 +74,8 @@ class ReviewState(
 ) {
     private var content = initial
     val editor = RecipeEditor(initial.form)
+    /** The tags to suggest while one is typed. */
+    val knownTags: List<String> = repo.tagsInUse()
     val snapshot: ImportSnapshot? get() = content.snapshot
     val sourceKind: SourceKind? get() = content.snapshot?.kind
 

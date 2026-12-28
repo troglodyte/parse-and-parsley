@@ -36,6 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.platform.LocalUriHandler
@@ -49,6 +50,8 @@ import com.recipeapp.app.ui.formatDate
 import com.recipeapp.core.model.Recipe
 import com.recipeapp.app.ui.SectionTitle
 import com.recipeapp.app.ui.Stars
+import com.recipeapp.app.ui.TagSuggestions
+import com.recipeapp.app.ui.suggestTags
 
 @Composable
 internal fun NotesEditor(r: Recipe, state: DetailState, images: ImageStore, photoActions: PhotoActions) {
@@ -115,6 +118,8 @@ private fun MarkCookedDialog(currentRating: Int, onSave: (rating: Int, note: Str
 @Composable
 internal fun TagsEditor(r: Recipe, state: DetailState) {
     var draft by remember { mutableStateOf("") }
+    var focused by remember { mutableStateOf(false) }
+    val knownTags = remember(r.tags) { state.knownTags() }
     fun add() { if (draft.isNotBlank()) { state.setTags(r.tags + draft); draft = "" } }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         SectionTitle("Tags")
@@ -126,9 +131,14 @@ internal fun TagsEditor(r: Recipe, state: DetailState) {
                 )
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            OutlinedTextField(draft, { draft = it }, Modifier.weight(1f).fieldBackground(), placeholder = { Text("Add a tag") }, singleLine = true, colors = fieldColors())
-            SecondaryButton(onClick = ::add, enabled = draft.isNotBlank()) { Text("Add tag") }
+        TagSuggestions(
+            if (focused) suggestTags(draft, knownTags, taken = r.tags) else emptyList(),
+            onPick = { state.setTags(r.tags + it); draft = "" },
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                OutlinedTextField(draft, { draft = it }, Modifier.weight(1f).fieldBackground().onFocusChanged { focused = it.isFocused }, placeholder = { Text("Add a tag") }, singleLine = true, colors = fieldColors())
+                SecondaryButton(onClick = ::add, enabled = draft.isNotBlank()) { Text("Add tag") }
+            }
         }
     }
 }

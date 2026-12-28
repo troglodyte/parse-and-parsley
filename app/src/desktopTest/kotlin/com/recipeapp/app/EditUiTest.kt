@@ -60,7 +60,7 @@ class EditUiTest {
 
     @Test fun laterStepsKeepTheirRemoveButtonOnAPhone() = runComposeUiTest {
         val editor = RecipeEditor(RecipeForm(title = "Pancakes", steps = listOf("Mix.", "Bake.")))
-        setContent { Box(Modifier.requiredSize(360.dp, 760.dp)) { EditorPane(editor) } }
+        setContent { Box(Modifier.requiredSize(360.dp, 760.dp)) { EditorPane(editor, knownTags = emptyList()) } }
 
         onNodeWithContentDescription("Remove step 2").performScrollTo().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp).performClick()
 
@@ -69,7 +69,7 @@ class EditUiTest {
 
     @Test fun yieldAndTimesFitOnAPhone() = runComposeUiTest {
         val editor = RecipeEditor(RecipeForm(title = "Pancakes", yield = "Serves 4 to 6", totalTime = "1 hour 30 minutes"))
-        setContent { Box(Modifier.requiredSize(360.dp, 760.dp)) { EditorPane(editor) } }
+        setContent { Box(Modifier.requiredSize(360.dp, 760.dp)) { EditorPane(editor, knownTags = emptyList()) } }
 
         for (label in listOf("Yield", "Prep time", "Cook time", "Total time"))
             onNode(hasSetTextAction() and hasText(label)).assertWidthIsAtLeast(170.dp)
@@ -79,7 +79,7 @@ class EditUiTest {
         val line = "2 (15-ounce) cans cannellini beans, drained but not rinsed, plus extra for serving"
         val editor = RecipeEditor(RecipeForm(title = "Beans", groups = listOf(IngredientGroup(null, listOf(parseIngredient("1 egg"), parseIngredient(line))))))
         // Inside the 16 dp page margins that the Edit and Review screens give the editor.
-        setContent { Box(Modifier.requiredSize(360.dp, 760.dp).padding(horizontal = 16.dp)) { EditorPane(editor) } }
+        setContent { Box(Modifier.requiredSize(360.dp, 760.dp).padding(horizontal = 16.dp)) { EditorPane(editor, knownTags = emptyList()) } }
 
         onNodeWithContentDescription("Ingredient 0.1").performScrollTo().assertWidthIsAtLeast(180.dp).assertHeightIsAtLeast(90.dp)
         // Enter does not put a line break inside an ingredient.

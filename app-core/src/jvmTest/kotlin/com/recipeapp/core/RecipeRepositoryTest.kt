@@ -230,6 +230,16 @@ class RecipeRepositoryTest {
     }
 
     @Test
+    fun `tags in use leave out the ones no recipe has any more`() {
+        val a = repo.saveNew(draft(), SourceKind.WEB, extras = NewRecipeExtras(tags = listOf("soup", "Bread")))
+        val b = repo.saveNew(draft(), SourceKind.WEB, extras = NewRecipeExtras(tags = listOf("Soup", "quick"), archived = true))
+        assertEquals(listOf("Bread", "quick", "soup"), repo.tagsInUse())
+        repo.setTags(a.id, listOf("soup"))
+        repo.delete(b.id)
+        assertEquals(listOf("soup"), repo.tagsInUse())
+    }
+
+    @Test
     fun `a full save stores tags rating times and cooked dates in one go`() {
         val saved = repo.saveNew(
             draft(), SourceKind.TEXT, null,
