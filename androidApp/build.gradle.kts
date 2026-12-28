@@ -21,8 +21,8 @@ android {
         applicationId = "com.parseandparsley.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.3"
+        versionCode = 4
+        versionName = "0.4"
     }
     if (signing != null) {
         val releaseKey = signingConfigs.create("release") {
