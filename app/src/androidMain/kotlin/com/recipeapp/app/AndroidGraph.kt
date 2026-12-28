@@ -45,7 +45,7 @@ fun createAndroidGraph(context: Context, filePicker: FilePicker = AndroidFilePic
         sharer = AndroidSharer(app), consentBroker = broker, filePicker = filePicker, pageRenderer = renderer,
         backup = BackupService(repo, shopping, images), backupFiles = AndroidBackupFiles(app),
         drafts = DraftStore(File(app.filesDir, "drafts").absolutePath),
-        documentScanner = AndroidDocumentScanner(context, fallback = gallery), imagePicker = gallery, cropper = AndroidImageCropper(),
+        documentScanner = AndroidDocumentScanner(context, fallback = gallery), imagePicker = gallery, cropper = AndroidImageCropper(), scaler = scaler,
         debugActions = if (!debuggable) emptyList() else {
             val recorder = OcrFixtureRecorder(context, gallery, scaler, reader)
             listOf(DebugAction("Record OCR fixture") { recorder.record() })

@@ -165,7 +165,7 @@ private fun LibraryChip(label: String, selected: Boolean, onClick: () -> Unit) =
 
 private class Chip(val label: String, val selected: Boolean, val onClick: () -> Unit)
 
-/** "All", then the active filters, then the rest, so that what narrows the list is in sight. */
+/** "All" and the filters, then the tags in a row of their own, which is there only when there are tags. */
 @Composable
 private fun FilterRow(state: LibraryState, filter: LibraryFilter, tags: List<String>) {
     val all = filter.copy(query = "") == LibraryFilter()
@@ -177,18 +177,29 @@ private fun FilterRow(state: LibraryState, filter: LibraryFilter, tags: List<Str
             add(Chip(label, filter.minRating == stars) { state.setMinRating(stars) })
         }
         for (kind in SourceKind.entries) add(Chip(kind.label(), kind in filter.sourceKinds) { state.toggleSource(kind) })
-        // A selected tag stays listed even when no recipe on show has it.
-        for (tag in tags + filter.tags.filter { t -> tags.none { it.equals(t, true) } }) {
-            add(Chip("#$tag", filter.tags.any { it.equals(tag, true) }) { state.toggleTag(tag) })
-        }
-    }.sortedBy { !it.selected }
+    }
+    // A selected tag stays listed even when no recipe on show has it.
+    val tagChips = (tags + filter.tags.filter { t -> tags.none { it.equals(t, true) } }).map { tag ->
+        Chip("#$tag", filter.tags.any { it.equals(tag, true) }) { state.toggleTag(tag) }
+    }
+    // No gap: the chips' 48dp touch targets already keep the two rows apart.
+    Column {
+        ChipRow(chips) { LibraryChip("All", all, state::clearFilters) }
+        if (tagChips.isNotEmpty()) ChipRow(tagChips)
+    }
+}
+
+/** A sliding row: [lead], then the active chips, then the rest, so that what narrows the list is in sight. */
+@Composable
+private fun ChipRow(chips: List<Chip>, lead: (@Composable () -> Unit)? = null) {
+    val ordered = chips.sortedBy { !it.selected }
     val row = rememberLazyListState()
-    val active = chips.filter { it.selected }.map { it.label }
+    val active = ordered.filter { it.selected }.map { it.label }
     // A chip chosen further along moves to the front, so the row follows it there.
     LaunchedEffect(active) { row.scrollToItem(0) }
     LazyRow(state = row, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        item { LibraryChip("All", all, state::clearFilters) }
-        items(chips) { LibraryChip(it.label, it.selected, it.onClick) }
+        lead?.let { item { it() } }
+        items(ordered) { LibraryChip(it.label, it.selected, it.onClick) }
     }
 }
 

@@ -25,7 +25,7 @@ class JvmDatabaseTest {
     }
 
     @Test
-    fun `upgrading a version 1 database keeps every row and adds the shopping tables`() {
+    fun `upgrading a version 1 database keeps every row and adds the later tables`() {
         val file = v1Database()
         val before = v1Rows(file)
         assertTrue(before.values.all { it.size == 1 }, "expected one row in every v1 table: $before")
@@ -33,8 +33,8 @@ class JvmDatabaseTest {
         openJvmDatabase(file)
 
         assertEquals(before, v1Rows(file))
-        assertEquals(2, RecipeDatabase.Schema.version)
-        assertEquals(2, userVersion(file))
+        assertEquals(3, RecipeDatabase.Schema.version)
+        assertEquals(3, userVersion(file))
         insertShoppingItem(file)
     }
 
@@ -50,7 +50,7 @@ class JvmDatabaseTest {
         assertEquals(before, v1Rows(file))
         assertEquals("Pancakes", reopened.recipeQueries.selectById("r1").executeAsOne().title)
         assertEquals(1, query(file, "SELECT id FROM ShoppingItem").size)
-        assertEquals(2, userVersion(file))
+        assertEquals(3, userVersion(file))
     }
 
     @Test
@@ -61,7 +61,7 @@ class JvmDatabaseTest {
         openJvmDatabase(fresh)
 
         assertEquals(schemaOf(fresh), schemaOf(upgraded))
-        assertTrue(schemaOf(fresh).any { "CategoryOverride" in it })
+        for (table in listOf("CategoryOverride", "RecipePhoto")) assertTrue(schemaOf(fresh).any { table in it })
     }
 
     @Test

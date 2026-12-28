@@ -23,7 +23,7 @@ object PageIntake {
         maxBytes: Long = MAX_TOTAL_BYTES, read: (T) -> ByteArray?,
     ): PickResult {
         if (items.isEmpty()) return PickResult.Refused("There were no images to read.")
-        if (items.size > maxPages) return PickResult.Refused("You $verb ${items.size} images; at most $maxPages can go into one recipe.")
+        if (items.size > maxPages) return PickResult.Refused("You $verb ${items.size} images; at most $maxPages can be added at once.")
         val pages = ArrayList<ByteArray>(items.size)
         var total = 0L
         var failed = 0
@@ -31,10 +31,10 @@ object PageIntake {
             val bytes = read(item)
             if (bytes == null) { failed++; continue }
             total += bytes.size
-            if (total > maxBytes) return PickResult.Refused("Those images are too large to import together (limit ${maxBytes / (1024 * 1024)} MB). Choose fewer or smaller ones.")
+            if (total > maxBytes) return PickResult.Refused("Those images are too large to add together (limit ${maxBytes / (1024 * 1024)} MB). Choose fewer or smaller ones.")
             pages += bytes
         }
-        if (failed > 0) return PickResult.Refused("$failed of the ${items.size} images couldn't be read, so nothing was imported.")
+        if (failed > 0) return PickResult.Refused("$failed of the ${items.size} images couldn't be read, so none were added.")
         return PickResult.Pages(pages)
     }
 }

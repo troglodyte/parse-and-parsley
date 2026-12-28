@@ -76,7 +76,7 @@ private class Device(now: Long = 1_000) {
 
     fun rows(): List<String> = listOf(
         "Recipe", "IngredientGroup", "Ingredient", "Step", "Tag", "RecipeTag", "CookedEvent", "ImportRecord",
-        "ShoppingItem", "CategoryOverride", "Setting",
+        "ShoppingItem", "CategoryOverride", "Setting", "RecipePhoto",
     ).flatMap { table ->
         driver.executeQuery(null, "SELECT * FROM $table", { cursor ->
             val out = mutableListOf<String>()
@@ -138,6 +138,23 @@ class BackupServiceTest {
     }
 
     @Test
+    fun `photos in the notes come back in order, also over a recipe that has its own`() {
+        val from = source()
+        val id = from.repo.getAll().single()
+        val to = Device()
+        from.repo.addPhotos(id, listOf(byteArrayOf(7), byteArrayOf(8)))
+        to.restore(from.zip())
+        assertEquals(from.repo.get(id), to.repo.get(id))
+
+        from.clock.now = 2_000
+        from.repo.makeHeroImage(id, from.repo.get(id)!!.photos[1])
+        assertEquals(RestoreResult(0, 1, 0), to.restore(from.zip()))
+        val restored = to.repo.get(id)!!
+        assertEquals(listOf(listOf<Byte>(8), listOf<Byte>(7), listOf<Byte>(1, 2, 3)), restored.pictures.map { to.images.read(it)!!.toList() })
+        assertEquals(3, to.files().keys.count { it.endsWith(".jpg") || it.endsWith("hero.png") }, "no orphans: ${to.files().keys}")
+    }
+
+    @Test
     fun `write reports what it put in and what was missing`() {
         val from = source()
         val id = from.repo.getAll().single()
@@ -166,14 +183,16 @@ class BackupServiceTest {
         assertEquals(listOf(id), to.plan(file).replace)
         assertEquals(RestoreResult(0, 1, 0), to.restore(file))
         val restored = to.repo.get(id)!!
-        assertEquals(from.repo.get(id)!!.copy(heroImage = "$id/restored-5000/hero.png"), restored)
+        val sent = from.repo.get(id)!!
+        fun moved(path: String) = "$id/restored-5000/" + path.removePrefix("$id/")
+        assertEquals(sent.copy(heroImage = moved(sent.heroImage!!), photos = listOf(moved("$id/hero.png"))), restored)
         assertContentEquals(byteArrayOf(9, 9), to.images.read(restored.heroImage!!))
         val record = to.repo.getImportRecord(id)!!
         assertEquals(
             listOf("$id/restored-5000/original.pdf", "$id/restored-5000/snapshot/page-1.png"), record.snapshotFiles,
         )
         assertEquals(
-            (record.snapshotFiles + restored.heroImage!!).toSet(),
+            (record.snapshotFiles + restored.pictures).toSet(),
             to.files().keys.filter { File(to.dir, it).isFile }.toSet(),
         )
     }
@@ -233,7 +252,7 @@ class BackupServiceTest {
     }
 
     @Test
-    fun `replacing the hero of a restored recipe leaves no orphan`() {
+    fun `replacing the hero of a restored recipe moves it to the notes`() {
         val first = source()
         val id = first.repo.getAll().single()
         val to = Device()
@@ -243,7 +262,9 @@ class BackupServiceTest {
         to.clock.now = 3_000
         to.restore(first.zip())
         to.repo.setHeroImage(id, byteArrayOf(8), "image/jpeg")
-        assertTrue(!to.images.exists("$id/restored-3000/hero.png"))
+        val old = "$id/restored-3000/hero.png"
+        assertEquals(listOf(old), to.repo.get(id)!!.photos)
+        assertTrue(to.images.exists(old))
     }
 
     @Test

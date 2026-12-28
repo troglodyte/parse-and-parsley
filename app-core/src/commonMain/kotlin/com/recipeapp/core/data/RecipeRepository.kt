@@ -3,8 +3,8 @@ package com.recipeapp.core.data
 import app.cash.sqldelight.coroutines.asFlow
 import app.cash.sqldelight.coroutines.mapToList
 import com.recipeapp.core.db.RecipeDatabase
+import com.recipeapp.core.files.ImageHeader
 import com.recipeapp.core.files.ImageStore
-import com.recipeapp.core.files.RESTORED_PREFIX
 import com.recipeapp.core.markdown.CookedEntry
 import com.recipeapp.core.model.CookedEvent
 import com.recipeapp.core.model.ImportRecord
@@ -48,6 +48,7 @@ class RecipeRepository(
     private val tagging = db.taggingQueries
     private val history = db.historyQueries
     private val settings = db.settingQueries
+    private val photos = db.photoQueries
 
     // ---- create / update ----
 
@@ -87,7 +88,7 @@ class RecipeRepository(
         return get(recipe.id)!!
     }
 
-    /** Replaces the recipe's fields, tags and content. Cooked events are managed by [addCooked]/[removeCooked]. */
+    /** Replaces the recipe's fields, tags and content. Cooked events and photos have their own functions. */
     fun update(recipe: Recipe): Recipe {
         val now = clock.nowMillis()
         db.transaction {
@@ -105,16 +106,42 @@ class RecipeRepository(
     }
 
     /**
-     * Stores [bytes] as the recipe's hero image (`hero.<ext>`) and deletes an earlier hero file stored under a
-     * different extension, so a replaced `hero.png` isn't orphaned. Returns its stored path, or null if the recipe doesn't exist.
+     * Stores [bytes] as the recipe's hero image. The one it replaces becomes the first photo in the notes, so nothing is lost.
+     * Returns the stored path, or null if the recipe doesn't exist.
      */
     fun setHeroImage(id: String, bytes: ByteArray, mimeType: String = "image/jpeg"): String? {
         val recipe = get(id) ?: return null
-        val path = images.write(id, "hero.${extensionFor(mimeType)}", bytes)
-        update(recipe.copy(heroImage = path))
-        // Only our own hero.* file: an imported hero image may live under another name and stays.
-        recipe.heroImage?.takeIf { it != path && isOwnHero(id, it) }?.let { images.delete(it) }
+        val path = writePhoto(id, bytes, mimeType)
+        db.transaction {
+            update(recipe.copy(heroImage = path))
+            replacePhotos(id, listOfNotNull(recipe.heroImage) + recipe.photos)
+        }
         return path
+    }
+
+    /** Adds [photos] after those already in the notes. Does nothing if the recipe doesn't exist. */
+    fun addPhotos(id: String, photos: List<ByteArray>) {
+        val recipe = get(id) ?: return
+        val added = photos.map { writePhoto(id, it, ImageHeader.mimeType(it) ?: "image/jpeg") }
+        db.transaction { replacePhotos(id, recipe.photos + added) }
+    }
+
+    /** Makes the notes photo at [path] the hero image; the one it replaces takes its place in the notes. */
+    fun makeHeroImage(id: String, path: String) {
+        val recipe = get(id) ?: return
+        if (path !in recipe.photos) return
+        db.transaction {
+            update(recipe.copy(heroImage = path))
+            replacePhotos(id, recipe.photos.mapNotNull { if (it == path) recipe.heroImage else it })
+        }
+    }
+
+    /** Takes the photo at [path] out of the notes and deletes its file. */
+    fun removePhoto(id: String, path: String) {
+        val recipe = get(id) ?: return
+        if (path !in recipe.photos) return
+        db.transaction { replacePhotos(id, recipe.photos - path) }
+        images.delete(path)
     }
 
     fun setRating(id: String, rating: Int) {
@@ -162,6 +189,7 @@ class RecipeRepository(
             tagging.unlinkAll(id)
             history.deleteCookedFor(id)
             history.deleteImportFor(id)
+            photos.deletePhotosFor(id)
             recipes.deleteById(id)
         }
         images.deleteRecipe(id)
@@ -201,6 +229,7 @@ class RecipeRepository(
             cooked = history.cookedFor(id).executeAsList().map { CookedEvent(it.id, it.cookedAt, it.note) },
             createdAt = r.createdAt,
             updatedAt = r.updatedAt,
+            photos = photos.photosFor(id).executeAsList(),
         )
     }
 
@@ -250,10 +279,12 @@ class RecipeRepository(
             tagging.unlinkAll(id)
             history.deleteCookedFor(id)
             history.deleteImportFor(id)
+            photos.deletePhotosFor(id)
             recipes.deleteById(id)
             insertRecipeRow(recipe)
             insertContent(recipe, now)
             linkTags(id, recipe.tags, now)
+            insertPhotos(id, recipe.photos, now)
             recipe.cooked.forEach { history.insertCooked(it.id, id, it.cookedAt, it.note, now) }
             importRecord?.let {
                 history.insertImport(
@@ -317,9 +348,19 @@ class RecipeRepository(
         else -> "jpg"
     }
 
-    /** A `hero.*` file of this recipe, wherever a restore may have moved it. */
-    private fun isOwnHero(recipeId: String, path: String) =
-        path.startsWith("$recipeId/") && path.removePrefix("$recipeId/").replace(RESTORED_PREFIX, "").startsWith("hero.")
+    /** A name of its own for every picture, so that none overwrites another and a path always means the same picture. */
+    private fun writePhoto(recipeId: String, bytes: ByteArray, mimeType: String): String =
+        images.write(recipeId, "photos/${ids.newId()}.${extensionFor(mimeType)}", bytes)
+
+    private fun replacePhotos(recipeId: String, paths: List<String>) {
+        val now = clock.nowMillis()
+        photos.deletePhotosFor(recipeId)
+        insertPhotos(recipeId, paths, now)
+        recipes.touch(now, recipeId)
+    }
+
+    private fun insertPhotos(recipeId: String, paths: List<String>, now: Long) =
+        paths.distinct().forEachIndexed { i, path -> photos.insertPhoto(recipeId, path, i.toLong(), now) }
 
     private fun Boolean.toLong() = if (this) 1L else 0L
 }

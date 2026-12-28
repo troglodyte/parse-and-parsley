@@ -35,23 +35,41 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
+import com.recipeapp.app.ui.StoredImage
 import com.recipeapp.app.ui.decodeImage
+import com.recipeapp.core.files.ImageStore
 import com.recipeapp.app.ui.formatDate
 import com.recipeapp.core.model.Recipe
 import com.recipeapp.app.ui.SectionTitle
 import com.recipeapp.app.ui.Stars
 
 @Composable
-internal fun NotesEditor(r: Recipe, state: DetailState) {
+internal fun NotesEditor(r: Recipe, state: DetailState, images: ImageStore, photoActions: PhotoActions) {
     var text by remember(r.notes) { mutableStateOf(r.notes) }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         SectionTitle("Notes")
         OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth().fieldBackground(), placeholder = { Text("Your notes (Markdown)") }, minLines = 2, colors = fieldColors())
         if (text != r.notes) Button(onClick = { state.saveNotes(text) }) { Text("Save notes") }
+        if (r.photos.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            r.photos.forEachIndexed { i, path ->
+                StoredImage(
+                    images, path, r.title,
+                    Modifier.size(96.dp).clip(MaterialTheme.shapes.small)
+                        .clickable(onClickLabel = "Show full screen", role = Role.Button) { photoActions.onOpen(path) }
+                        .semantics { contentDescription = "Notes photo ${i + 1} of ${r.photos.size}" },
+                )
+            }
+        }
+        photoActions.onAdd?.let { add ->
+            SecondaryButton(onClick = add, enabled = !photoActions.adding) { Text(if (photoActions.adding) "Adding photos…" else "Add photos") }
+        }
     }
 }
 

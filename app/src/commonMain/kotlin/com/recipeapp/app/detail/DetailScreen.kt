@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
@@ -34,6 +35,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -44,12 +46,14 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -63,20 +67,24 @@ import com.recipeapp.app.ui.IconAction
 import com.recipeapp.app.ui.KeepScreenOn
 import com.recipeapp.app.ui.ScreenHeader
 import com.recipeapp.app.ui.Stars
-import com.recipeapp.app.ui.StoredImage
 import com.recipeapp.core.files.ImageStore
 import com.recipeapp.core.model.Recipe
+import kotlinx.coroutines.launch
 
 private val PAGE_MAX_WIDTH = 760.dp
 private val PHOTO_MAX_HEIGHT = 320.dp
 
 @Composable
 fun DetailScreen(graph: AppGraph, id: String, onBack: () -> Unit, onEdit: (String) -> Unit, onViewList: () -> Unit) {
-    val state = remember(graph, id) { DetailState(id, graph.repository, graph.shopping, graph.images, graph.sharer, graph.clock) }
+    val state = remember(graph, id) { DetailState(id, graph.repository, graph.shopping, graph.images, graph.sharer, graph.clock, graph.scaler) }
     val recipe by state.recipe.collectAsState()
     val askAgain by state.askAgain.collectAsState()
     var confirmDelete by remember { mutableStateOf(false) }
     var cropping by remember { mutableStateOf<ByteArray?>(null) }
+    var viewing by remember { mutableStateOf<String?>(null) } // the path of the picture shown full screen
+    var adding by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val list = rememberLazyListState()
 
     val r = recipe
     if (r == null) {
@@ -85,17 +93,37 @@ fun DetailScreen(graph: AppGraph, id: String, onBack: () -> Unit, onEdit: (Strin
     }
     val toCrop = cropping
     val cropper = graph.cropper
-    if (toCrop != null && cropper != null) {
-        val cropState = remember(toCrop) { CropState(toCrop, cropper) }
-        CropScreen(cropState, "Choose the recipe main image", onDone = { state.setHeroImage(it); cropping = null }, onCancel = { cropping = null })
-        return
-    }
+    val toView = viewing?.takeIf { it in r.pictures }
+    val covered = toView != null || (toCrop != null && cropper != null)
+    val picker = graph.imagePicker.takeIf { graph.scaler != null }
     KeepScreenOn()
-    RecipePage(
-        r, state, graph.images,
-        onBack = onBack, onEdit = { onEdit(id) }, onDelete = { confirmDelete = true }, onViewList = onViewList,
-        onSetHero = if (graph.cropper == null) null else { bytes -> cropping = bytes },
-    )
+    // The page stays under what covers it, so that its place and any unsaved note are still there afterwards.
+    Box(if (covered) Modifier.clearAndSetSemantics {} else Modifier) {
+        RecipePage(
+            r, state, graph.images, list,
+            onBack = onBack, onEdit = { onEdit(id) }, onDelete = { confirmDelete = true }, onViewList = onViewList,
+            onSetHero = if (cropper == null) null else { bytes -> cropping = bytes },
+            photos = PhotoActions(
+                onOpen = { viewing = it },
+                onAdd = picker?.let { { scope.launch { it.pick()?.let { picked -> adding = true; try { state.addPhotos(picked) } finally { adding = false } } } } },
+                adding = adding,
+                onChangeMain = picker?.takeIf { cropper != null }?.let { { scope.launch { it.pick()?.let { picked -> cropping = state.photoToCrop(picked) } } } },
+            ),
+        )
+    }
+    // Shows the new main image, which may be far above.
+    fun showTop() { scope.launch { list.scrollToItem(0) } }
+    if (toCrop != null && cropper != null) Cover {
+        val cropState = remember(toCrop) { CropState(toCrop, cropper) }
+        CropScreen(cropState, "Choose the recipe main image", onDone = { state.setHeroImage(it); cropping = null; showTop() }, onCancel = { cropping = null })
+    } else if (toView != null) Cover {
+        PhotoViewer(
+            r, graph.images, toView,
+            onMakeMain = { state.makeMainImage(it); viewing = null; showTop() },
+            onRemove = { state.removePhoto(it); viewing = null },
+            onClose = { viewing = null },
+        )
+    }
     if (askAgain) AlertDialog(
         onDismissRequest = state::dismissAskAgain,
         text = { Text("Already on your list. Add it again?") },
@@ -111,17 +139,24 @@ fun DetailScreen(graph: AppGraph, id: String, onBack: () -> Unit, onEdit: (Strin
     )
 }
 
+/** A full screen over the recipe page, which takes no touches while it is there. */
+@Composable
+private fun Cover(content: @Composable () -> Unit) =
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background, content = content)
+
 /** The recipe, laid out to cook from: what to get out, then what to do. Back and "More options" stay put. */
 @Composable
 private fun RecipePage(
     r: Recipe,
     state: DetailState,
     images: ImageStore,
+    list: LazyListState,
     onBack: () -> Unit,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
     onViewList: () -> Unit,
     onSetHero: ((ByteArray) -> Unit)?,
+    photos: PhotoActions,
 ) {
     val listNotice by state.listNotice.collectAsState()
     val message by state.message.collectAsState()
@@ -134,16 +169,15 @@ private fun RecipePage(
             state.clearMessage()
         }
     }
-    val list = rememberLazyListState()
     val scrolled by remember { derivedStateOf { list.canScrollBackward } }
 
     BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         val width = minOf(maxWidth, PAGE_MAX_WIDTH)
         Box(Modifier.width(width).fillMaxHeight()) {
             LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = 48.dp)) {
-                if (r.heroImage != null) {
+                if (r.pictures.isNotEmpty()) {
                     item {
-                        StoredImage(images, r.heroImage, r.title, Modifier.fillMaxWidth().height(minOf(width * 0.75f, PHOTO_MAX_HEIGHT)))
+                        PicturePager(r, images, photos.onOpen, Modifier.fillMaxWidth().height(minOf(width * 0.75f, PHOTO_MAX_HEIGHT)))
                     }
                     padded { Box(Modifier.padding(top = 8.dp)) { ScreenHeader(r.title) } }
                 } else {
@@ -160,12 +194,12 @@ private fun RecipePage(
                         listNotice?.let { AddedNotice(it, onViewList) }
                     }
                 }
-                padded { NotesEditor(r, state) }
+                padded { NotesEditor(r, state, images, photos) }
                 padded { CookedLog(r, state) }
                 padded { TagsEditor(r, state) }
                 padded { Original(state, onSetHero) }
             }
-            TopButtons(r, state, onPhoto = r.heroImage != null, scrolled = scrolled, onBack, onEdit, onDelete)
+            TopButtons(r, state, onPhoto = r.pictures.isNotEmpty(), scrolled = scrolled, onBack, onEdit, onDelete, photos.onChangeMain)
         }
         SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
     }
@@ -230,6 +264,7 @@ private fun TopButtons(
     onBack: () -> Unit,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
+    onChangeMain: (() -> Unit)?,
 ) {
     val bar = if (!onPhoto && scrolled) {
         // Takes the touches too, so that nothing hidden under the bar can be pressed.
@@ -242,13 +277,13 @@ private fun TopButtons(
     CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.primary) {
         Row(Modifier.fillMaxWidth().then(bar).padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             Box(circle) { IconAction(AppIcons.Back, "Back", onBack) }
-            Box(circle) { MoreOptions(r, state, onEdit, onDelete) }
+            Box(circle) { MoreOptions(r, state, onEdit, onDelete, onChangeMain) }
         }
     }
 }
 
 @Composable
-private fun MoreOptions(r: Recipe, state: DetailState, onEdit: () -> Unit, onDelete: () -> Unit) {
+private fun MoreOptions(r: Recipe, state: DetailState, onEdit: () -> Unit, onDelete: () -> Unit, onChangeMain: (() -> Unit)?) {
     var open by remember { mutableStateOf(false) }
     IconAction(AppIcons.More, "More options", { open = true })
     DropdownMenu(open, onDismissRequest = { open = false }) {
@@ -256,6 +291,7 @@ private fun MoreOptions(r: Recipe, state: DetailState, onEdit: () -> Unit, onDel
         fun entry(label: String, color: Color = Color.Unspecified, action: () -> Unit) =
             DropdownMenuItem(text = { Text(label, color = color) }, onClick = { open = false; action() })
         entry("Edit", action = onEdit)
+        onChangeMain?.let { entry(if (r.heroImage == null) "Add main image" else "Change main image", action = it) }
         entry("Share text") { state.shareText() }
         entry("Share file") { state.shareFile() }
         entry(if (r.archived) "Unarchive" else "Archive") { state.toggleArchived() }

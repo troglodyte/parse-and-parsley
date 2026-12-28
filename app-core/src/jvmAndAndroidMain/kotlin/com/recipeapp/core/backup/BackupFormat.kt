@@ -13,7 +13,8 @@ import com.recipeapp.importer.model.SourceKind
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-// Format version 1. Changing what any of these mean needs a new version.
+// Format version 1. Changing what any of these mean needs a new version. Adding an optional field does not: an app
+// from before it was added restores everything else.
 
 internal const val FORMAT = "parse-and-parsley-backup"
 internal const val VERSION = 1
@@ -110,6 +111,7 @@ internal data class RecipeDto(
     val createdAt: Long,
     val updatedAt: Long,
     val importRecord: ImportDto? = null,
+    val photos: List<String> = emptyList(),
 ) {
     /** Throws [IllegalArgumentException] for a value this version of the app doesn't know. */
     fun toModel(): Pair<Recipe, ImportRecord?> {
@@ -125,7 +127,7 @@ internal data class RecipeDto(
                     },
                 )
             },
-            steps, cooked.map { CookedEvent(it.id, it.cookedAt, it.note) }, createdAt, updatedAt,
+            steps, cooked.map { CookedEvent(it.id, it.cookedAt, it.note) }, createdAt, updatedAt, photos,
         )
         val record = importRecord?.let {
             ImportRecord(it.id, id, SourceKind.valueOf(it.kind), it.sourceUrl, it.snapshotText, it.snapshotFiles, it.createdAt)
@@ -147,11 +149,12 @@ internal fun Recipe.toDto(record: ImportRecord?) = RecipeDto(
     },
     steps, cooked.map { CookedDto(it.id, it.cookedAt, it.note) }, createdAt, updatedAt,
     record?.let { ImportDto(it.id, it.kind.name, it.sourceUrl, it.snapshotText, it.snapshotFiles, it.createdAt) },
+    photos,
 )
 
 /** Every file the recipe or its import record refers to. */
 internal fun referencedFiles(recipe: Recipe, record: ImportRecord?): Set<String> =
-    (listOfNotNull(recipe.heroImage) + record?.snapshotFiles.orEmpty()).toSet()
+    (recipe.pictures + record?.snapshotFiles.orEmpty()).toSet()
 
 @Serializable
 internal data class LineDto(

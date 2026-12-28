@@ -14,6 +14,8 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 
 class RecipeRepositoryTest {
     private val env = Env()
@@ -42,13 +44,15 @@ class RecipeRepositoryTest {
     }
 
     @Test
-    fun `setHeroImage deletes the old hero file when the extension changes`() {
+    fun `setHeroImage keeps the image it replaces as the first photo in the notes`() {
         val saved = repo.saveNew(draft(), SourceKind.IMAGE)
         val png = assertNotNull(repo.setHeroImage(saved.id, byteArrayOf(1), "image/png"))
         val jpg = assertNotNull(repo.setHeroImage(saved.id, byteArrayOf(2), "image/jpeg"))
         assertTrue(png != jpg)
-        assertTrue(!env.images.exists(png), "old hero.png removed")
+        assertContentEquals(byteArrayOf(1), env.images.read(png))
         assertContentEquals(byteArrayOf(2), env.images.read(jpg))
+        assertEquals(listOf(png), repo.get(saved.id)!!.photos)
+        assertEquals(listOf(jpg, png), repo.get(saved.id)!!.pictures)
         assertEquals(jpg, repo.get(saved.id)!!.heroImage)
     }
 
@@ -63,9 +67,55 @@ class RecipeRepositoryTest {
         assertContentEquals(byteArrayOf(9, 8, 7), env.images.read(path))
         assertEquals(saved.steps, read.steps)
         assertTrue(read.updatedAt > saved.updatedAt)
-        repo.setHeroImage(saved.id, byteArrayOf(1))
-        assertContentEquals(byteArrayOf(1), env.images.read(path), "same name is replaced")
         assertNull(repo.setHeroImage("missing", byteArrayOf(1)))
+    }
+
+    @Test
+    fun `photos are added in order and survive an edit of the recipe`() {
+        val saved = repo.saveNew(draft(), SourceKind.WEB)
+        env.clock.advance()
+        repo.addPhotos(saved.id, listOf(byteArrayOf(1), byteArrayOf(2)))
+        repo.addPhotos(saved.id, listOf(byteArrayOf(3)))
+        val read = repo.get(saved.id)!!
+        assertEquals(listOf<Byte>(1, 2, 3), read.photos.map { env.images.read(it)!!.single() })
+        assertTrue(read.updatedAt > saved.updatedAt)
+        assertEquals(read.photos, repo.saveEdits(read.copy(title = "Crepes")).photos)
+        repo.addPhotos("missing", listOf(byteArrayOf(1)))
+    }
+
+    @Test
+    fun `making a photo the hero image swaps the two`() {
+        val id = repo.saveNew(draft(heroBytes = byteArrayOf(9)), SourceKind.WEB).id
+        repo.addPhotos(id, listOf(byteArrayOf(1), byteArrayOf(2), byteArrayOf(3)))
+        val before = repo.get(id)!!
+        repo.makeHeroImage(id, before.photos[1])
+        val after = repo.get(id)!!
+        assertEquals(before.photos[1], after.heroImage)
+        assertEquals(listOf(before.photos[0], before.heroImage, before.photos[2]), after.photos)
+        assertTrue(after.pictures.all(env.images::exists))
+    }
+
+    @Test
+    fun `without a hero image the first photo is on the library card until it becomes the hero image`() = runBlocking {
+        val id = repo.saveNew(draft(), SourceKind.WEB).id
+        repo.addPhotos(id, listOf(byteArrayOf(1)))
+        val photo = repo.get(id)!!.photos.single()
+        assertEquals(photo, repo.observeLibrary().first().single().heroImage)
+        repo.makeHeroImage(id, photo)
+        assertEquals(photo, repo.get(id)!!.heroImage)
+        assertTrue(repo.get(id)!!.photos.isEmpty())
+    }
+
+    @Test
+    fun `removing a photo deletes its file and leaves the rest`() {
+        val id = repo.saveNew(draft(heroBytes = byteArrayOf(9)), SourceKind.WEB).id
+        repo.addPhotos(id, listOf(byteArrayOf(1), byteArrayOf(2)))
+        val before = repo.get(id)!!
+        repo.removePhoto(id, before.photos[0])
+        repo.removePhoto(id, before.heroImage!!) // not a photo in the notes
+        assertEquals(before.copy(photos = before.photos.drop(1)), repo.get(id)!!.copy(updatedAt = before.updatedAt))
+        assertFalse(env.images.exists(before.photos[0]))
+        assertTrue(env.images.exists(before.heroImage!!))
     }
 
     @Test
@@ -150,6 +200,7 @@ class RecipeRepositoryTest {
         ).id
         repo.addCooked(id, 1, null)
         repo.setTags(id, listOf("x"))
+        repo.addPhotos(id, listOf(byteArrayOf(3)))
         val hero = repo.get(id)!!.heroImage!!
         val snap = repo.getImportRecord(id)!!.snapshotFiles.single()
 
@@ -166,6 +217,7 @@ class RecipeRepositoryTest {
         assertTrue(db.contentQueries.stepsFor(id).executeAsList().isEmpty())
         assertTrue(db.historyQueries.cookedFor(id).executeAsList().isEmpty())
         assertTrue(db.taggingQueries.tagNamesFor(id).executeAsList().isEmpty())
+        assertTrue(db.photoQueries.photosFor(id).executeAsList().isEmpty())
     }
 
     @Test

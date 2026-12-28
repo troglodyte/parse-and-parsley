@@ -22,6 +22,7 @@ Small known issues:
 - On-device AI is not connected: `AndroidGraph` passes `onDevice = null`, so Settings says "Not used yet" on every phone. When it is connected, that text must tell "not supported" from "needs a download". Decide after the Gemini Nano evaluation.
 - `docs/screenshots/shopping.png` still shows "Head garlic"; the app now lists it under Garlic, as "1 head".
 - Single-column PDFs (printed web pages) are read by the text rules, through `flowingText()`. It is tuned on four self-made Chrome printouts in `corpus/pdf/`; real blog pages and other browsers are not tried yet. A group name without "For the" ("Stew") is kept as a line of the ingredient list.
+- "Share file" sends the recipe main image but not the photos in the notes. Backups hold both.
 - There is one draft slot. Changing another recipe, or finishing another import, replaces a waiting draft without asking.
 - Draft notes are joined into one text when a recipe is saved.
 - A digit at the start or end of a word (`0il`) is not flagged as a garbled OCR word; one inside a word is.
@@ -76,6 +77,7 @@ Compose Multiplatform 1.10.3 and navigation 2.9.2 are pinned, because newer ones
 - Pasted and shared text is limited to 100,000 characters, and longer text is refused, not cut. Android crashes when saved state nears 1 MB.
 - A shopping line that cannot be read safely shows its original text. Different products never merge.
 - An asterisk in a Food Wishes ingredient (`ice cold *water`) is a footnote marker, not a bug.
+- Replacing the recipe main image never deletes it: the old one becomes a photo in the notes. Every picture has a file name of its own.
 - Say "recipe main image" in the UI, never "hero image".
 - Light theme only for now.
 - Public screenshots come from a release build with original recipes and CC0 photos: [docs/screenshots/README.md](docs/screenshots/README.md).

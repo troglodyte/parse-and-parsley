@@ -51,10 +51,13 @@ deleteById:
 DELETE FROM Recipe WHERE id = ?;
 
 librarySummaries:
-SELECT r.id, r.title, r.heroImage, r.totalTime, r.rating, r.archived, r.sourceKind, r.createdAt, r.updatedAt,
+SELECT r.id, r.title,
+    COALESCE(r.heroImage, p.path) AS heroImage,
+    r.totalTime, r.rating, r.archived, r.sourceKind, r.createdAt, r.updatedAt,
     (SELECT COUNT(*) FROM CookedEvent c WHERE c.recipeId = r.id) AS cookedCount,
     (SELECT MAX(c.cookedAt) FROM CookedEvent c WHERE c.recipeId = r.id) AS lastCookedAt,
     COALESCE((SELECT group_concat(t.name, char(10)) FROM RecipeTag rt JOIN Tag t ON t.id = rt.tagId WHERE rt.recipeId = r.id), '') AS tags,
     COALESCE((SELECT group_concat(i.raw, char(10)) FROM Ingredient i WHERE i.recipeId = r.id), '') AS ingredientText
 FROM Recipe r
+LEFT JOIN RecipePhoto p ON p.recipeId = r.id AND p.position = 0
 ORDER BY r.createdAt DESC, r.title COLLATE NOCASE;

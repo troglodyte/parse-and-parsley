@@ -8,7 +8,10 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.graphics.toAwtImage
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotSelected
@@ -226,6 +229,34 @@ class LibraryUiTest {
         click("Show archived recipes")
         await("Pancakes")
         chip("Archived").assertIsSelected()
+    }
+
+    @Test fun tagsHaveARowOfTheirOwnUnderTheFilters() = runComposeUiTest {
+        env.repo.setTags(env.save("Stew", "beef").id, listOf("Winter", "Dinner"))
+        env.repo.setTags(env.save("Toast", "bread").id, listOf("Breakfast"))
+        launch()
+        await("Stew")
+        fun chipNode(tag: String) = onNode(hasTextExactly(tag) and SemanticsMatcher.keyIsDefined(SemanticsProperties.Selected))
+        val all = onNodeWithText("All").getBoundsInRoot()
+        for (tag in listOf("#Breakfast", "#Dinner", "#Winter")) check(chipNode(tag).assertIsDisplayed().getBoundsInRoot().top >= all.bottom)
+
+        System.getenv("SCREENSHOT_DIR")?.let { // to look over by hand
+            javax.imageio.ImageIO.write(onRoot().captureToImage().toAwtImage(), "png", java.io.File(it, "library-tags.png"))
+        }
+        chipNode("#Winter").performClick()
+        awaitGone("Toast")
+        chipNode("#Winter").assertIsSelected()
+        check(chipNode("#Winter").getBoundsInRoot().right <= chipNode("#Dinner").getBoundsInRoot().left) // chosen ones first
+        click("All")
+        await("Toast")
+    }
+
+    @Test fun withoutTagsThereIsOnlyTheFilterRow() = runComposeUiTest {
+        env.save("Stew", "beef")
+        launch()
+        await("Stew")
+        val rows = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.HorizontalScrollAxisRange)).fetchSemanticsNodes()
+        assertEquals(1, rows.size)
     }
 
     @Test fun theGridAndTheListShowTheTags() = runComposeUiTest {

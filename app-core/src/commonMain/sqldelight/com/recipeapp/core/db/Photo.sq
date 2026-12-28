@@ -1,0 +1,17 @@
+CREATE TABLE RecipePhoto (
+    recipeId TEXT NOT NULL,
+    -- relative path under the image store
+    path TEXT NOT NULL,
+    position INTEGER NOT NULL,
+    updatedAt INTEGER NOT NULL,
+    PRIMARY KEY (recipeId, path)
+);
+
+insertPhoto:
+INSERT INTO RecipePhoto(recipeId, path, position, updatedAt) VALUES (?, ?, ?, ?);
+
+photosFor:
+SELECT path FROM RecipePhoto WHERE recipeId = ? ORDER BY position;
+
+deletePhotosFor:
+DELETE FROM RecipePhoto WHERE recipeId = ?;

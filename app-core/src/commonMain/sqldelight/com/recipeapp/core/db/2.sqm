@@ -1,0 +1,9 @@
+-- Version 2 -> 3: photos in the notes. Keep this definition identical to Photo.sq.
+CREATE TABLE RecipePhoto (
+    recipeId TEXT NOT NULL,
+    -- relative path under the image store
+    path TEXT NOT NULL,
+    position INTEGER NOT NULL,
+    updatedAt INTEGER NOT NULL,
+    PRIMARY KEY (recipeId, path)
+);

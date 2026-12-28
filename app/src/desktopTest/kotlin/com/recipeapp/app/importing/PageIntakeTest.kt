@@ -16,7 +16,7 @@ class PageIntakeTest {
     @Test fun tooManyIsRefusedNotTruncated() {
         var reads = 0
         val msg = refused(PageIntake.collect((1..12).toList(), "shared") { reads++; byteArrayOf(1) })
-        assertEquals("You shared 12 images; at most 10 can go into one recipe.", msg)
+        assertEquals("You shared 12 images; at most 10 can be added at once.", msg)
         assertEquals(0, reads)
     }
 
@@ -38,8 +38,8 @@ class PageIntakeTest {
 
     @Test fun aRefusalFromAPickerBecomesTheFailureMessage() {
         val state = ImportState(kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.test.UnconfinedTestDispatcher()), { error("unused") }, { _, _ -> error("unused") }) { error("unused") }
-        state.startPages(PickResult.Refused("You selected 12 images; at most 10 can go into one recipe."))
+        state.startPages(PickResult.Refused("You selected 12 images; at most 10 can be added at once."))
         val phase = assertIs<ImportPhase.Failed>(state.phase.value)
-        assertEquals("You selected 12 images; at most 10 can go into one recipe.", phase.failure.message)
+        assertEquals("You selected 12 images; at most 10 can be added at once.", phase.failure.message)
     }
 }

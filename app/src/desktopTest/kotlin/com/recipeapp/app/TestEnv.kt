@@ -6,6 +6,7 @@ import com.recipeapp.app.backup.PickedBackup
 import com.recipeapp.app.consent.ConsentBroker
 import com.recipeapp.app.drafts.DraftStore
 import com.recipeapp.app.importing.FilePicker
+import com.recipeapp.app.importing.ImagePicker
 import com.recipeapp.app.importing.PickedFile
 import com.recipeapp.app.share.Sharer
 import com.recipeapp.core.backup.BackupService
@@ -85,7 +86,7 @@ class TestEnv {
     val backupFiles = FakeBackupFiles()
 
     /** A graph over this environment; the import side is unused by Library and Detail, so it is a stub. */
-    fun graph(keys: KeyVault = EnvKeyVault()): AppGraph {
+    fun graph(keys: KeyVault = EnvKeyVault(), imagePicker: ImagePicker? = null): AppGraph {
         val http = HttpClient(CIO)
         val consent = ConsentPolicy(repo, clock)
         val broker = ConsentBroker(consent)
@@ -95,6 +96,7 @@ class TestEnv {
             BackupService(repo, shopping, images, clock), backupFiles,
             DraftStore(draftFolder.absolutePath),
             cropper = com.recipeapp.core.importing.JavaImageCropper(),
+            imagePicker = imagePicker, scaler = com.recipeapp.core.importing.JavaImageScaler(),
         )
     }
 

@@ -85,12 +85,12 @@ fun DialogText(text: String) = Text(text, Modifier.verticalScroll(rememberScroll
 
 /** Loads an image from the store off the main thread; falls back to a tinted box with [fallback]'s first letter. */
 @Composable
-fun StoredImage(images: ImageStore, path: String?, fallback: String, modifier: Modifier = Modifier) {
+fun StoredImage(images: ImageStore, path: String?, fallback: String, modifier: Modifier = Modifier, contentScale: ContentScale = ContentScale.Crop) {
     val bitmap by produceState<ImageBitmap?>(null, images, path) {
         value = path?.let { p -> withContext(Dispatchers.Default) { images.read(p)?.let(::decodeImage) } }
     }
     bitmap?.let {
-        Image(it, contentDescription = null, modifier = modifier, contentScale = ContentScale.Crop)
+        Image(it, contentDescription = null, modifier = modifier, contentScale = contentScale)
     } ?: Box(modifier.background(MaterialTheme.colorScheme.secondaryContainer), contentAlignment = Alignment.Center) {
         Text(fallback.take(1).uppercase(), fontSize = 28.sp, color = MaterialTheme.colorScheme.onSecondaryContainer)
     }

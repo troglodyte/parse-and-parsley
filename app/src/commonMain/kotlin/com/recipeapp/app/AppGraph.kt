@@ -16,6 +16,7 @@ import com.recipeapp.app.importing.DocumentScanner
 import com.recipeapp.app.importing.FilePicker
 import com.recipeapp.app.importing.ImagePicker
 import com.recipeapp.core.importing.ImageCropper
+import com.recipeapp.core.importing.ImageScaler
 import com.recipeapp.app.share.Sharer
 import com.recipeapp.core.importing.PdfPageRenderer
 import io.ktor.client.HttpClient
@@ -52,6 +53,8 @@ class AppGraph(
     val imagePicker: ImagePicker? = null,
     /** Cuts a rectangle out of an image for "Crop to one recipe" and "Set as recipe main image"; null hides those buttons. */
     val cropper: ImageCropper? = null,
+    /** Shrinks photos added to a recipe; without it or [imagePicker] (desktop) none can be added. */
+    val scaler: ImageScaler? = null,
 ) {
     /** Key checks use the same model as imports (`KeyTester`'s own default differs). */
     val keyTester = KeyTester(http, ImportService.DEFAULT_CLOUD_MODEL)

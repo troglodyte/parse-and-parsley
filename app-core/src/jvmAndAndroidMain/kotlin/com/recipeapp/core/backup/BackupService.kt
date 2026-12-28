@@ -64,8 +64,10 @@ class BackupService(
             val present = usable.filter(images::exists)
             missing += referenced.size - present.size
             files += present
-            val dto = recipe.copy(heroImage = recipe.heroImage?.takeIf { it in usable }, rating = recipe.rating.coerceIn(0, 5))
-                .toDto(record?.copy(snapshotFiles = record.snapshotFiles.filter { it in usable }))
+            val dto = recipe.copy(
+                heroImage = recipe.heroImage?.takeIf { it in usable }, photos = recipe.photos.filter { it in usable },
+                rating = recipe.rating.coerceIn(0, 5),
+            ).toDto(record?.copy(snapshotFiles = record.snapshotFiles.filter { it in usable }))
             id to backupJson.encodeToString(dto).encodeToByteArray()
         }
         val lists = ShoppingDto(shopping.storedLines().map { it.toDto() }, shopping.corrections().map { it.toDto() })
@@ -145,7 +147,7 @@ class BackupService(
             }
         }
         return Staged(
-            recipe.copy(heroImage = recipe.heroImage?.let(moved::getValue)),
+            recipe.copy(heroImage = recipe.heroImage?.let(moved::getValue), photos = recipe.photos.map(moved::getValue)),
             record?.copy(snapshotFiles = record.snapshotFiles.map(moved::getValue)),
             moved.values.toSet(),
             missing,

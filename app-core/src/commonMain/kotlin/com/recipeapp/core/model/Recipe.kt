@@ -26,7 +26,12 @@ data class Recipe(
     val cooked: List<CookedEvent>,
     val createdAt: Long,
     val updatedAt: Long,
-)
+    /** The photos in the notes, in order: paths like [heroImage], which is not among them. */
+    val photos: List<String> = emptyList(),
+) {
+    /** Every picture to show at the top of the recipe: the main image, then the photos in the notes. */
+    val pictures: List<String> get() = listOfNotNull(heroImage) + photos
+}
 
 data class IngredientGroup(val name: String?, val ingredients: List<Ingredient>)
 
@@ -43,7 +48,9 @@ data class Ingredient(
 
 data class CookedEvent(val id: String, val cookedAt: Long, val note: String?)
 
-/** What the library list shows. [searchText] is every ingredient line, for text search only. */
+/**
+ * What the library list shows. [heroImage] is the first photo in the notes when there is no main image. [searchText] is every ingredient line, for text search only.
+ */
 data class RecipeSummary(
     val id: String,
     val title: String,
