@@ -86,6 +86,12 @@ Checked on 2026-12-22 (Pixel 9, Android 17), after fixing what it found:
 - A share during unsaved edits asks first; "Keep editing" keeps them.
 - Edit: system back asks after a change and just leaves without one. Yield, times and long ingredient lines are readable at phone width.
 
+Checked on 2026-12-28 (Pixel 9 emulator, debug build), for photos in the notes:
+
+- Upgrade from 0.3: the recipe survives. Two photos from the system picker, one of them 48 MP and rotated by EXIF: both upright, in the notes and in the swipe.
+- A new main image from the picker, cropped, is on show at once and on the library card.
+- Not tried: the picker on Android 12 and older, TalkBack.
+
 Checked on 2026-12-22 after the design pass (Pixel 9 emulator, release build, normal and 1.8x font size):
 
 - Looked at: library grid and list, search, a filter, no results, empty library; a recipe with and without a photo, a long title, ⅓ and ½ in ingredient lines, the **⋮** menu, the delete dialog; Add a recipe with the keyboard up; Review (source, editor, warning, two recipes); Edit; Crop; Shopping (both views, empty, item details, clear dialog); Settings; the restore and "Open what was shared?" dialogs.

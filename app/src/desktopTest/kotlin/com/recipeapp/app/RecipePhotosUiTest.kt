@@ -113,6 +113,17 @@ class RecipePhotosUiTest {
         onNodeWithContentDescription("Picture 1 of 2").assertIsDisplayed()
     }
 
+    @Test fun aNewMainImageIsTheOneOnShow() = runComposeUiTest {
+        env.repo.addPhotos(id, listOf(photo(Color.BLUE), photo(Color.GREEN)))
+        picked = PickResult.Pages(listOf(photo(Color.ORANGE)))
+        launch()
+        onNodeWithContentDescription("Picture 1 of 2").assertIsDisplayed()
+        menu("Add main image")
+        waitUntil(timeoutMillis = 5_000) { onAllNodes(hasText("Choose the recipe main image")).fetchSemanticsNodes().isNotEmpty() }
+        click("Done")
+        onNodeWithContentDescription("Picture 1 of 3").assertIsDisplayed()
+    }
+
     @Test fun moreThanOnePhotoForTheMainImageIsRefusedWithAMessage() = runComposeUiTest {
         picked = PickResult.Pages(listOf(photo(Color.BLUE), photo(Color.GREEN)))
         launch()

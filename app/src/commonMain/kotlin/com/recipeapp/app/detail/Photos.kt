@@ -18,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -60,7 +61,8 @@ internal fun PicturePager(r: Recipe, images: ImageStore, onOpen: (path: String) 
         Box(modifier) { picture(0) }
         return
     }
-    val pager = rememberPagerState { pictures.size }
+    // Starts over with a new main image, which would otherwise slide in unseen before the picture on show.
+    val pager = key(r.heroImage) { rememberPagerState { pictures.size } }
     Box(modifier) {
         HorizontalPager(pager, Modifier.fillMaxSize(), key = { pictures[it] }) { picture(it) }
         Text(
