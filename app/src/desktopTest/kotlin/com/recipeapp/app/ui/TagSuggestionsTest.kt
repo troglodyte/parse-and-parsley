@@ -3,6 +3,9 @@ package com.recipeapp.app.ui
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toAwtImage
 import androidx.compose.ui.platform.LocalDensity
@@ -29,6 +32,7 @@ import com.recipeapp.app.detail.DetailScreen
 import com.recipeapp.app.editor.RecipeEditor
 import com.recipeapp.app.editor.RecipeForm
 import com.recipeapp.app.review.EditorPane
+import com.recipeapp.app.review.TagsField
 import java.io.File
 import javax.imageio.ImageIO
 import kotlin.test.Test
@@ -122,5 +126,18 @@ class TagSuggestionsTest {
         editor.replace(RecipeForm(title = "Other", tags = listOf("Soup")))
         waitForIdle()
         box.assertTextContains("Soup")
+    }
+
+    /** On a phone the drawn tags can be a letter behind fast typing; that must not undo the letter. */
+    @Test fun tagsDrawnLateDoNotUndoWhatWasTyped() = runComposeUiTest {
+        val editor = RecipeEditor(RecipeForm(title = "Pancakes"))
+        var drawn by mutableStateOf(emptyList<String>())
+        setContent { AppTheme { TagsField(drawn, known, editor) } }
+        val box = onNode(hasSetTextAction())
+        box.performTextInput("Bre")
+        drawn = listOf("Br")
+        waitForIdle()
+        box.assertTextContains("Bre")
+        assertEquals(listOf("Bre"), editor.form.value.tags)
     }
 }

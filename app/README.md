@@ -92,6 +92,12 @@ Checked on 2026-12-28 (Pixel 9 emulator, debug build), for photos in the notes:
 - A new main image from the picker, cropped, is on show at once and on the library card.
 - Not tried: the picker on Android 12 and older, TalkBack.
 
+Checked on 2026-12-28 (Pixel 9 emulator, release build), for tag suggestions:
+
+- The dropdown shows in full between the box and the keyboard, on the recipe page and in Review. A tap adds or completes the tag, and the keyboard stays.
+- Fast typing in the editor's tags box loses no letters.
+- Not tried on the emulator: 1.8x font size (looked at in desktop screenshots), TalkBack.
+
 Checked on 2026-12-22 after the design pass (Pixel 9 emulator, release build, normal and 1.8x font size):
 
 - Looked at: library grid and list, search, a filter, no results, empty library; a recipe with and without a photo, a long title, ⅓ and ½ in ingredient lines, the **⋮** menu, the delete dialog; Add a recipe with the keyboard up; Review (source, editor, warning, two recipes); Edit; Crop; Shopping (both views, empty, item details, clear dialog); Settings; the restore and "Open what was shared?" dialogs.

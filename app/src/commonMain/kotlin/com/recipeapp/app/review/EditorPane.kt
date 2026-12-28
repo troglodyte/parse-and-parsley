@@ -89,7 +89,7 @@ fun EditorPane(editor: RecipeEditor, knownTags: List<String>, modifier: Modifier
 
         Heading("Notes, tags and rating")
         Field("Notes", f.notes, editor::setNotes, singleLine = false)
-        TagsField(f.tags, knownTags, editor::setTagsText)
+        TagsField(f.tags, knownTags, editor)
         Stars(f.rating, onRate = editor::setRating, size = 28)
         Field("Source link", f.sourceUrl.orEmpty(), editor::setSourceUrl)
     }
@@ -97,23 +97,27 @@ fun EditorPane(editor: RecipeEditor, knownTags: List<String>, modifier: Modifier
 
 /** Comma separated. The suggestions are for the tag at the cursor. */
 @Composable
-private fun TagsField(tags: List<String>, knownTags: List<String>, onChange: (String) -> Unit) {
+internal fun TagsField(tags: List<String>, knownTags: List<String>, editor: RecipeEditor) {
     fun textOf(tags: List<String>) = tags.joinToString(", ").let { TextFieldValue(it, TextRange(it.length)) }
     var value by remember { mutableStateOf(textOf(tags)) }
     var focused by remember { mutableStateOf(false) }
     // Only for tags that changed elsewhere (a restored draft): the text as typed, trailing comma included, stays.
-    LaunchedEffect(tags) { if (splitTags(value.text) != tags) value = textOf(tags) }
+    // [tags] can be a frame behind fast typing, so the text is compared with the form as it is now.
+    LaunchedEffect(tags) {
+        val now = editor.form.value.tags
+        if (splitTags(value.text) != now) value = textOf(now)
+    }
     val typed = tagAt(value.text, value.selection.start)
     TagSuggestions(
         if (focused) suggestTags(typed, knownTags, taken = splitTags(value.text)) else emptyList(),
         onPick = { tag ->
             val (text, cursor) = completeTag(value.text, value.selection.start, tag)
             value = TextFieldValue(text, TextRange(cursor))
-            onChange(text)
+            editor.setTagsText(text)
         },
     ) {
         OutlinedTextField(
-            value, { value = it; onChange(it.text) }, label = { Text("Tags (comma separated)") }, singleLine = true,
+            value, { value = it; editor.setTagsText(it.text) }, label = { Text("Tags (comma separated)") }, singleLine = true,
             modifier = Modifier.fillMaxWidth().fieldBackground().onFocusChanged { focused = it.isFocused }, colors = fieldColors(),
         )
     }
